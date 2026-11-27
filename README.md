@@ -2,6 +2,13 @@
 
 Godot 4.7.2용 중세 결투 게임과 두 프레젠테이션 실험실의 실행 안내입니다.
 
+## 다운로드
+
+- [Windows x64 실행 파일 ZIP](https://raw.githubusercontent.com/han-17287/battle/32b65bd4c389a93b710e70946a1c0798399a63ad/Stonecourt-Windows-x64.zip)
+- [Linux x64 실행 파일 ZIP](https://raw.githubusercontent.com/han-17287/battle/32b65bd4c389a93b710e70946a1c0798399a63ad/Stonecourt-Linux-x64.zip)
+- [Godot 전체 프로젝트 ZIP](https://raw.githubusercontent.com/han-17287/battle/32b65bd4c389a93b710e70946a1c0798399a63ad/Stonecourt-character-vfx-project.zip)
+- [단계별 스크린샷 ZIP](https://raw.githubusercontent.com/han-17287/battle/32b65bd4c389a93b710e70946a1c0798399a63ad/Stonecourt-stage-screenshots.zip)
+
 ## 실행
 
 - **Windows x64**. 압축을 풀고 `Stonecourt.exe`를 엽니다.
