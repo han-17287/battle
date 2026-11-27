@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/duelist_kit.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+label = "Gate warden"
+torso_scale = Vector3(0.74, 0.57, 0.46)
+shoulder_scale = Vector3(0.39, 0.31, 0.43)
+helmet_variant = 1
+chest_layers = 3
+bracer_scale = Vector3(0.23, 0.29, 0.25)
+greave_scale = Vector3(0.23, 0.34, 0.28)
+has_cape = true
+wide_cape = true
+cape_span = 0.74
+tabard_width = 0.42
+belt_width = 0.65

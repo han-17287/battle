@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/duelist_kit.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+label = "Ward knight"
+torso_scale = Vector3(0.65, 0.55, 0.40)
+shoulder_scale = Vector3(0.28, 0.22, 0.34)
+helmet_variant = 0
+chest_layers = 2
+bracer_scale = Vector3(0.19, 0.26, 0.21)
+greave_scale = Vector3(0.19, 0.32, 0.24)
+has_cape = true
+wide_cape = false
+cape_span = 0.6
+tabard_width = 0.38
+belt_width = 0.57

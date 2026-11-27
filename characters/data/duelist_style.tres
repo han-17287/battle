@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/duelist_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+low_band = 0.24
+high_band = 0.64
+softness = 0.095
+shadow_value = 0.47
+rim_color = Color(0.64, 0.82, 0.94, 1)
+rim_strength = 0.29
+metal_gloss = 0.61
+line_width = 0.008
+line_ink = Color(0.052, 0.10, 0.16, 1)
+armor_tint = Color(0.59, 0.76, 0.84, 1)
+charge_colors = PackedColorArray(0.44, 0.62, 0.71, 1, 0.63, 0.76, 0.85, 1, 0.29, 0.66, 0.89, 1, 0.80, 0.58, 0.24, 1)
+light_color = Color(1.0, 0.72, 0.31, 1)
+dark_color = Color(0.61, 0.35, 0.94, 1)
+upgrade_trim = 2
+upgrade_jewel = 4
+enchant_rank = 5
+ornament_energy = 1.09
+hit_strength = 0.72
+hit_decay = 21.0
+shadow_size = Vector2(0.93, 0.76)
+shadow_opacity = 0.29
+ground_y = -0.031
+foot_limit = 0.075
+spring_strength = 34.0
+spring_damping = 10.5

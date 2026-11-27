@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://arena/arena.gd" id="1"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://player/dummy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/lock_hud.tscn" id="4"]
+
+[ext_resource type="Script" path="res://network/duel_session.gd" id="5"]
+
+[ext_resource type="Script" path="res://effects/duel_effects.gd" id="6"]
+
+[node name="Arena" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -27, 0)
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.08, 3.3)
+
+[node name="Dummy" parent="." instance=ExtResource("3")]
+position = Vector3(0, -0.04, -0.5)
+
+[node name="Session" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="LockHUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4")]
+player = NodePath("../Player")
+
+[node name="Effects" type="Node3D" parent="."]
+script = ExtResource("6")

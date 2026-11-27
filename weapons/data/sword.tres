@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sword"
+label = "Sword & Shield"
+movement_scale = 1.0
+has_shield = true
+combo_unlock = PackedInt32Array(0, 0, 0)
+blade_scale = Vector3(1, 1, 1)
+glow_color = Color(0.37, 0.73, 1, 1)
+rest_rotation_degrees = Vector3(20, 0, -124)

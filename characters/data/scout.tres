@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/duelist_kit.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+label = "Border scout"
+torso_scale = Vector3(0.54, 0.53, 0.35)
+shoulder_scale = Vector3(0.20, 0.15, 0.26)
+helmet_variant = 2
+chest_layers = 1
+bracer_scale = Vector3(0.15, 0.22, 0.19)
+greave_scale = Vector3(0.17, 0.28, 0.22)
+has_cape = false
+wide_cape = false
+cape_span = 0.34
+tabard_width = 0.27
+belt_width = 0.49
