@@ -3,6 +3,6 @@ services:
     name: stonecourt-duel
     runtime: docker
     plan: free
-    dockerfilePath: ./deploy/Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /healthz

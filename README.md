@@ -18,7 +18,7 @@ Render는 GitHub 저장소의 `web-online` 브랜치와 `render.yaml`을 사용�
 로컬 컨테이너 실행은 다음과 같습니다.
 
 ```sh
-docker build -t stonecourt-web -f deploy/Dockerfile .
+docker build -t stonecourt-web .
 docker run --rm -p 10000:10000 stonecourt-web
 ```
 
