@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1"]
+[ext_resource type="Script" path="res://player/duelist_model.gd" id="2"]
+
+[ext_resource type="Resource" path="res://player/default_player_tuning.tres" id="3"]
+[ext_resource type="PackedScene" path="res://weapons/visuals/iron_sword.tscn" id="4"]
+
+[ext_resource type="Script" path="res://combat/fighter_combat.gd" id="5"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.46
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" groups=["lock_targets"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1")
+tuning = ExtResource("3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Capsule")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="WeaponSocket" type="Marker3D" parent="Model"]
+position = Vector3(0.43, 1.02, -0.15)
+rotation_degrees = Vector3(23, 0, -151)
+
+[node name="IronSword" parent="Model/WeaponSocket" instance=ExtResource("4")]
+
+[node name="CameraYaw" type="Node3D" parent="."]
+
+[node name="Pitch" type="Node3D" parent="CameraYaw"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraYaw/Pitch"]
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="CameraYaw/Pitch/SpringArm3D"]
+near = 0.1
+
+[node name="Combat" type="Node3D" parent="."]
+script = ExtResource("5")
+
+[node name="LockMarker" type="Marker3D" parent="."]
+position = Vector3(0, 2.18, 0)

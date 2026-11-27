@@ -1,0 +1,16 @@
+{
+	auto_https off
+	admin off
+}
+http://:{$PORT:10000} {
+	handle /match {
+		reverse_proxy 127.0.0.1:10001
+	}
+	handle /healthz {
+		respond "ok" 200
+	}
+	handle {
+		root * /app/dist
+		file_server
+	}
+}

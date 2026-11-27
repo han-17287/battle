@@ -1,0 +1,28 @@
+FROM debian:bookworm-slim AS godot
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl unzip \
+    && rm -rf /var/lib/apt/lists/*
+RUN --mount=type=secret,id=local_ca \
+    if [ -r /run/secrets/local_ca ]; then export CURL_CA_BUNDLE=/run/secrets/local_ca; fi \
+    && curl -fsSL --retry 3 \
+      https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip \
+      -o /tmp/godot.zip \
+    && echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/godot.zip' | sha256sum -c - \
+    && unzip -p /tmp/godot.zip Godot_v4.7.2-stable_linux.x86_64 > /usr/local/bin/godot \
+    && chmod +x /usr/local/bin/godot
+
+FROM caddy:2.10-alpine AS caddy
+
+FROM debian:bookworm-slim
+COPY --from=godot /usr/local/bin/godot /usr/local/bin/godot
+COPY --from=caddy /usr/bin/caddy /usr/local/bin/caddy
+ENV XDG_DATA_HOME=/tmp/stonecourt-data XDG_CONFIG_HOME=/tmp/stonecourt-config XDG_CACHE_HOME=/tmp/stonecourt-cache
+WORKDIR /app
+COPY --chown=10001:10001 game /app/game
+COPY dist /app/dist
+COPY deploy/hosted.js /app/dist/hosted.js
+COPY deploy/Caddyfile deploy/start.sh /app/deploy/
+USER 10001:10001
+RUN godot --headless --editor --path /app/game --import --quit
+EXPOSE 10000
+CMD ["bash", "/app/deploy/start.sh"]

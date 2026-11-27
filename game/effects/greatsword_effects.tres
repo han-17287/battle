@@ -1,0 +1,286 @@
+[gd_resource type="Resource" load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://effects/effect_settings.gd" id="1"]
+[ext_resource type="Script" path="res://effects/effect_preset.gd" id="2"]
+
+[sub_resource type="Resource" id="Fx1"]
+script = ExtResource("2")
+event = &"heavy_trail"
+shape = 0
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 1.55
+end_size = 1.99
+stretch = Vector3(1.12, 1, 1.15)
+energy = 2.04
+duration = 0.34
+offset = Vector3(0, 1.0, 0)
+
+[sub_resource type="Resource" id="Fx2"]
+script = ExtResource("2")
+event = &"heavy_trail"
+shape = 0
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.26, 0.59, 1, 0.51)
+size = 1.6
+end_size = 2.25
+duration = 0.47
+offset = Vector3(0, 0.89, 0)
+yaw_offset = 0.17
+minimum_quality = 1
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx3"]
+script = ExtResource("2")
+event = &"heavy_hit"
+shape = 2
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.51
+end_size = 0.95
+duration = 0.27
+offset = Vector3(0, 1.0, 0)
+shake = 0.11
+hitstop = 0.083
+blur = 0.056
+
+[sub_resource type="Resource" id="Fx4"]
+script = ExtResource("2")
+event = &"heavy_hit"
+shape = 3
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.42
+end_size = 1.43
+duration = 0.33
+offset = Vector3(0, 1.0, 0)
+minimum_quality = 1
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx5"]
+script = ExtResource("2")
+event = &"heavy_charge_step"
+shape = 1
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.66
+end_size = 2.17
+duration = 0.38
+offset = Vector3(0, 0.07, 0)
+shake = 0.04
+dust = true
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx6"]
+script = ExtResource("2")
+event = &"heavy_charge"
+shape = 0
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 1.64
+end_size = 2.42
+energy = 2.66
+duration = 0.46
+offset = Vector3(0, 1.0, 0)
+flash = 0.19
+shake = 0.069
+
+[sub_resource type="Resource" id="Fx7"]
+script = ExtResource("2")
+event = &"heavy_charge"
+shape = 1
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 0.54
+end_size = 2.88
+duration = 0.51
+offset = Vector3(0, 0.07, 0)
+dust = true
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx8"]
+script = ExtResource("2")
+event = &"heavy_charge"
+shape = 4
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.42
+end_size = 1.32
+duration = 0.51
+offset = Vector3(0, 0.32, -0.83)
+minimum_quality = 1
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx9"]
+script = ExtResource("2")
+event = &"shoulder"
+shape = 8
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.26, 0.59, 1, 0.51)
+size = 0.63
+end_size = 1.07
+stretch = Vector3(1.35, 1, 0.92)
+duration = 0.24
+offset = Vector3(0, 0.54, -0.22)
+dust = true
+directional_dust = true
+
+[sub_resource type="Resource" id="Fx10"]
+script = ExtResource("2")
+event = &"sweep"
+shape = 1
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 1.2
+end_size = 2.24
+energy = 2.2
+duration = 0.42
+offset = Vector3(0, 0.83, 0)
+dust = true
+
+[sub_resource type="Resource" id="Fx11"]
+script = ExtResource("2")
+event = &"sweep"
+shape = 6
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.85
+end_size = 2.25
+duration = 0.45
+offset = Vector3(0, 0.07, 0)
+minimum_quality = 1
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx12"]
+script = ExtResource("2")
+event = &"earth"
+shape = 2
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.3
+end_size = 0.79
+duration = 0.3
+offset = Vector3(0, 0.16, -0.64)
+dust = true
+directional_dust = true
+extra_layer = true
+
+[sub_resource type="Resource" id="Fx13"]
+script = ExtResource("2")
+event = &"earth"
+shape = 8
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 1.0
+end_size = 1.11
+stretch = Vector3(0.78, 1, 1.19)
+energy = 2.12
+duration = 0.48
+offset = Vector3(0, 0.085, -0.15)
+follows_wave = true
+dust = true
+directional_dust = true
+
+[sub_resource type="Resource" id="Fx14"]
+script = ExtResource("2")
+event = &"earth"
+shape = 5
+color = Color(0.15, 0.105, 0.085, 0.59)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 1.0
+end_size = 1.0
+stretch = Vector3(0.52, 1, 1.33)
+duration = 0.58
+offset = Vector3(0, 0.012, -0.18)
+follows_wave = true
+extra_layer = true
+minimum_quality = 1
+
+[sub_resource type="Resource" id="Fx15"]
+script = ExtResource("2")
+event = &"earth"
+shape = 4
+color = Color(1, 0.81, 0.41, 0.72)
+accent = Color(0.90, 0.50, 0.17, 0.66)
+size = 0.29
+end_size = 0.89
+duration = 0.45
+offset = Vector3(0, 0.25, -0.12)
+follows_wave = true
+extra_layer = true
+minimum_quality = 2
+
+[sub_resource type="Resource" id="Fx16"]
+script = ExtResource("2")
+event = &"collapse"
+shape = 1
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 0.65
+end_size = 3.26
+energy = 2.62
+duration = 0.54
+offset = Vector3(0, 0.07, 0)
+shake = 0.18
+hitstop = 0.1
+flash = 0.14
+dust = true
+
+[sub_resource type="Resource" id="Fx17"]
+script = ExtResource("2")
+event = &"collapse"
+shape = 5
+color = Color(0.12, 0.072, 0.052, 0.68)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 2.22
+end_size = 2.22
+duration = 1.09
+offset = Vector3(0, 0.015, 0)
+extra_layer = true
+minimum_quality = 1
+
+[sub_resource type="Resource" id="Fx18"]
+script = ExtResource("2")
+event = &"collapse"
+shape = 4
+color = Color(1, 0.81, 0.41, 0.72)
+accent = Color(0.90, 0.50, 0.17, 0.66)
+size = 0.66
+end_size = 2.36
+duration = 0.57
+offset = Vector3(0, 0.27, 0)
+extra_layer = true
+minimum_quality = 1
+
+[sub_resource type="Resource" id="Fx19"]
+script = ExtResource("2")
+event = &"guard_break"
+shape = 1
+color = Color(1, 1, 1, 0.79)
+accent = Color(1, 0.81, 0.41, 0.72)
+size = 0.42
+end_size = 2.49
+energy = 2.37
+duration = 0.4
+offset = Vector3(0, 1.0, 0)
+flash = 0.15
+shake = 0.13
+hitstop = 0.075
+
+[sub_resource type="Resource" id="Fx20"]
+script = ExtResource("2")
+event = &"guard_break"
+shape = 4
+color = Color(1, 1, 1, 0.79)
+accent = Color(0.43, 0.75, 1, 0.62)
+size = 0.59
+end_size = 1.72
+energy = 2.35
+duration = 0.56
+offset = Vector3(0, 1.0, 0)
+minimum_quality = 1
+extra_layer = true
+
+[resource]
+script = ExtResource("1")
+presets = Array[ExtResource("2")]([SubResource("Fx1"), SubResource("Fx2"), SubResource("Fx3"), SubResource("Fx4"), SubResource("Fx5"), SubResource("Fx6"), SubResource("Fx7"), SubResource("Fx8"), SubResource("Fx9"), SubResource("Fx10"), SubResource("Fx11"), SubResource("Fx12"), SubResource("Fx13"), SubResource("Fx14"), SubResource("Fx15"), SubResource("Fx16"), SubResource("Fx17"), SubResource("Fx18"), SubResource("Fx19"), SubResource("Fx20")])

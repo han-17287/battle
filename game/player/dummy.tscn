@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1"]
+
+[node name="Dummy" instance=ExtResource("1")]
+local_control = false
+banner_slot = 1
+costume = Color(0.62, 0.22, 0.19, 1)

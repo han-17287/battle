@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weapons/visuals/glow_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tier_energy = PackedFloat32Array(1.06, 1.12, 1.23, 1.39, 1.56, 1.72)
+tier_saturation = PackedFloat32Array(0.38, 0.47, 0.56, 0.72, 0.87, 1.0)
+charge_colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 0.96, 0.98, 1.0, 1.0, 0.55, 0.81, 1.0, 1.0, 1.0, 0.74, 0.28, 1.0)
+charge_energy = PackedFloat32Array(1.12, 1.42, 2.03, 2.85)
+light_override = Color(1.0, 0.87, 0.56, 1.0)
+dark_override = Color(0.66, 0.27, 1.0, 1.0)
+strike_energy = 3.65
+idle_pulse = 0.18
+pulse_frequency = 2.0
+response = 11.5
+idle_blade_mix = 0.16
+idle_fuller_mix = 0.43
+fitting_energy = 1.36
+fitting_color = Color(0.68, 0.83, 0.95, 1.0)
+outline_width = 0.021
+outline_alpha = 0.23
+outline_energy = 1.21
+light_intensity = 0.25
+light_max = 0.82
+simplified_gain = 0.67

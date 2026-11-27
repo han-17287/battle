@@ -1,0 +1,200 @@
+[gd_resource type="Resource" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="Light1"]
+script = ExtResource("2")
+damage = 17.0
+startup = 0.26
+active = 0.14
+recovery = 0.39
+reach = 1.83
+width = 1.49
+height = 1.38
+lunge = 2.4
+stamina_cost = 0.0
+startup_armor = PackedVector2Array(0.06, 0.20)
+
+[sub_resource type="Resource" id="Light2"]
+script = ExtResource("2")
+damage = 20.0
+startup = 0.205
+active = 0.13
+recovery = 0.43
+reach = 1.94
+width = 1.52
+height = 1.4
+lunge = 2.6
+stamina_cost = 0.0
+startup_armor = PackedVector2Array(0.04, 0.16)
+
+[sub_resource type="Resource" id="Light3"]
+script = ExtResource("2")
+damage = 22.0
+startup = 0.29
+active = 0.14
+recovery = 0.45
+reach = 2.04
+width = 1.68
+height = 1.4
+lunge = 2.7
+stamina_cost = 0.0
+startup_armor = PackedVector2Array(0.08, 0.24)
+
+[sub_resource type="Resource" id="Charge"]
+script = ExtResource("2")
+damage = 24.0
+startup = 0.3
+active = 0.15
+recovery = 0.66
+reach = 2.05
+width = 1.46
+height = 1.62
+lunge = 4.4
+stamina_cost = 0.0
+armor_break_charge_level = 3
+guard_break_with_shield = true
+startup_armor = PackedVector2Array(0.08, 0.24)
+
+[sub_resource type="Resource" id="Back"]
+script = ExtResource("2")
+damage = 25.0
+startup = 0.35
+active = 0.15
+recovery = 0.7
+reach = 2.17
+width = 1.36
+height = 1.65
+lunge = 3.9
+stamina_cost = 0.0
+armor_break_charge_level = 3
+guard_break_with_shield = true
+startup_armor = PackedVector2Array(0.09, 0.26)
+
+[sub_resource type="Resource" id="Jump"]
+script = ExtResource("2")
+damage = 20.0
+startup = 0.34
+active = 0.22
+recovery = 0.62
+reach = 2.01
+width = 1.41
+height = 1.58
+lunge = 3.2
+stamina_cost = 17.0
+light_impact = false
+startup_armor = PackedVector2Array(0.08, 0.25)
+
+[sub_resource type="Resource" id="Rush"]
+script = ExtResource("2")
+damage = 18.0
+startup = 0.2
+active = 0.15
+recovery = 0.38
+reach = 2.11
+width = 1.37
+height = 1.4
+lunge = 6.1
+stamina_cost = 20.0
+
+[sub_resource type="Resource" id="Shoulder"]
+script = ExtResource("2")
+damage = 7.0
+startup = 0.17
+active = 0.1
+recovery = 0.25
+reach = 1.17
+width = 0.98
+height = 1.28
+lunge = 7.3
+stamina_cost = 12.0
+cooldown = 2.2
+stamina_damage = 9.0
+knockback_speed = 4.3
+shove_through_guard = true
+event = &"shoulder"
+
+[sub_resource type="Resource" id="Sweep"]
+script = ExtResource("2")
+damage = 21.0
+startup = 0.43
+active = 0.17
+recovery = 0.45
+reach = 2.06
+width = 1.0
+height = 1.47
+lunge = 0.0
+stamina_cost = 23.0
+geometry = 1
+unlock_tier = 1
+cooldown = 4.2
+block_recovery = 0.82
+light_impact = false
+startup_armor = PackedVector2Array(0.13, 0.31)
+event = &"sweep"
+
+[sub_resource type="Resource" id="Earth"]
+script = ExtResource("2")
+damage = 16.0
+startup = 0.39
+active = 0.38
+recovery = 0.53
+reach = 4.95
+width = 0.85
+height = 1.04
+lunge = 0.0
+stamina_cost = 24.0
+geometry = 2
+unlock_tier = 2
+cooldown = 5.4
+parryable = false
+light_impact = false
+wave_speed = 13.0
+wave_depth = 0.54
+startup_armor = PackedVector2Array(0.12, 0.30)
+event = &"earth"
+
+[sub_resource type="Resource" id="Collapse"]
+script = ExtResource("2")
+damage = 17.0
+startup = 0.4
+active = 0.1
+recovery = 0.85
+reach = 2.52
+width = 1.0
+height = 1.24
+lunge = 2.3
+stamina_cost = 34.0
+geometry = 1
+unlock_tier = 4
+cooldown = 7.2
+landing_only = true
+light_impact = false
+breaks_armor = true
+knockback_speed = 3.8
+startup_armor = PackedVector2Array(0.12, 0.29)
+event = &"collapse"
+
+[resource]
+script = ExtResource("1")
+id = &"greatsword"
+label = "Greatsword"
+movement_scale = 0.87
+guard_unlock = 3
+parry_unlock = 3
+parry_counter_damage = 5.0
+combo_unlock = PackedInt32Array(0, 0, 1)
+charge_armor = PackedVector2Array(0.10, 0.41)
+blade_scale = Vector3(1.72, 1.43, 1.28)
+glow_color = Color(0.40, 0.79, 1, 1)
+trail_event = &"heavy_trail"
+charge_event = &"heavy_charge"
+hit_event = &"heavy_hit"
+light_attacks = Array[ExtResource("2")]([SubResource("Light1"), SubResource("Light2"), SubResource("Light3")])
+charge_forward = SubResource("Charge")
+charge_back = SubResource("Back")
+jump = SubResource("Jump")
+rush = SubResource("Rush")
+skills = Array[ExtResource("2")]([SubResource("Shoulder"), SubResource("Sweep"), SubResource("Earth"), SubResource("Collapse")])
+rest_rotation_degrees = Vector3(-18, 0, -64)

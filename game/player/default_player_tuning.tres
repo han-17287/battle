@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/player_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+move_speed = 5.2
+strafe_speed = 4.4
+acceleration = 28.0
+turn_response = 15.0
+camera_height = 1.5
+field_of_view = 65.0
+arm_length = 4.8
+wall_margin = 0.15
+mouse_sensitivity = 0.0025
+stick_speed = 2.3
+initial_pitch_degrees = -14.0
+min_pitch_degrees = -65.0
+max_pitch_degrees = 28.0
+acquire_range = 16.0
+release_range = 19.0
+aim_height = 1.0
+close_pitch_degrees = -8.0
+far_pitch_degrees = -17.0
+far_pitch_distance = 9.0

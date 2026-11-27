@@ -1,0 +1,1166 @@
+[gd_resource type="Resource" load_steps=82 format=3]
+
+[ext_resource type="Script" path="res://effects/fx_pipeline_settings.gd" id="1"]
+[ext_resource type="Script" path="res://effects/fx_cue.gd" id="2"]
+[ext_resource type="Script" path="res://effects/effect_preset.gd" id="3"]
+
+[sub_resource type="Resource" id="Cue0"]
+script = ExtResource("2")
+id = &"trail"
+label = "Light slash"
+motion = 0
+anticipation = &"pre_fast"
+main = &"swing"
+impact = &"hit"
+aftermath = &"wake"
+windup = 0.14
+active = 0.14
+contact_time = 0.1
+ribbon = true
+
+[sub_resource type="Resource" id="Cue1"]
+script = ExtResource("2")
+id = &"combo_finish"
+label = "Combo finish"
+motion = 0
+anticipation = &"pre_fast"
+main = &"swing_finish"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.18
+active = 0.15
+contact_time = 0.1
+ribbon = true
+width = 1.24
+weight = 1.35
+preview_power = 3
+
+[sub_resource type="Resource" id="Cue2"]
+script = ExtResource("2")
+id = &"heavy_trail"
+label = "Greatsword slash"
+motion = 0
+anticipation = &"pre_heavy"
+main = &"swing_heavy"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.24
+active = 0.17
+contact_time = 0.12
+ribbon = true
+width = 1.2
+weight = 1.25
+preview_weapon = &"greatsword"
+
+[sub_resource type="Resource" id="Cue3"]
+script = ExtResource("2")
+id = &"thrust"
+label = "Spear thrust"
+motion = 3
+anticipation = &"pre_fast"
+main = &"main_thrust"
+impact = &"hit"
+aftermath = &"wake"
+windup = 0.18
+active = 0.19
+contact_time = 0.13
+ribbon = true
+width = 0.78
+preview_weapon = &"spear"
+
+[sub_resource type="Resource" id="Cue4"]
+script = ExtResource("2")
+id = &"spin"
+label = "Spin slash"
+motion = 1
+anticipation = &"pre_heavy"
+main = &"main_spin"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.25
+active = 0.23
+contact_time = 0.16
+ribbon = true
+width = 1.07
+weight = 1.1
+
+[sub_resource type="Resource" id="Cue5"]
+script = ExtResource("2")
+id = &"charge_release"
+label = "Charged slash"
+motion = 0
+anticipation = &"pre_charge"
+main = &"main_charge"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.23
+active = 0.2
+contact_time = 0.13
+ribbon = true
+width = 1.2
+weight = 1.35
+preview_power = 3
+
+[sub_resource type="Resource" id="Cue6"]
+script = ExtResource("2")
+id = &"heavy_charge"
+label = "Greatsword charge"
+motion = 2
+anticipation = &"pre_charge"
+main = &"main_charge"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.29
+active = 0.19
+contact_time = 0.13
+ribbon = true
+width = 1.33
+weight = 1.46
+preview_weapon = &"greatsword"
+preview_power = 3
+
+[sub_resource type="Resource" id="Cue7"]
+script = ExtResource("2")
+id = &"jump_slash"
+label = "Jump slash"
+motion = 2
+anticipation = &"pre_heavy"
+main = &"main_vertical"
+impact = &"hit_heavy"
+aftermath = &"wake"
+windup = 0.31
+active = 0.18
+contact_time = 0.13
+ribbon = true
+width = 1.34
+weight = 1.3
+
+[sub_resource type="Resource" id="Cue8"]
+script = ExtResource("2")
+id = &"landing"
+label = "Jump landing"
+motion = 6
+anticipation = &"pre_heavy"
+main = &"ground_impact"
+impact = &"hit_ground"
+aftermath = &"ground_wake"
+windup = 0.22
+active = 0.12
+contact_time = 0.06
+weight = 1.28
+
+[sub_resource type="Resource" id="Cue9"]
+script = ExtResource("2")
+id = &"dodge"
+label = "Dodge"
+motion = 4
+anticipation = &"pre_fast"
+main = &"dash_lines"
+impact = &""
+aftermath = &"dash_wake"
+windup = 0.09
+active = 0.2
+contact_time = -1
+
+[sub_resource type="Resource" id="Cue10"]
+script = ExtResource("2")
+id = &"rush"
+label = "Rush"
+motion = 3
+anticipation = &"pre_fast"
+main = &"main_thrust"
+impact = &"hit_heavy"
+aftermath = &"dash_wake"
+windup = 0.14
+active = 0.17
+contact_time = 0.13
+ribbon = true
+weight = 1.19
+
+[sub_resource type="Resource" id="Cue11"]
+script = ExtResource("2")
+id = &"flurry"
+label = "Flurry rush"
+motion = 3
+anticipation = &"pre_flurry"
+main = &"flurry_lines"
+impact = &"hit_heavy"
+aftermath = &"ground_wake"
+windup = 0.19
+active = 0.23
+contact_time = 0.17
+ribbon = true
+width = 1.28
+weight = 1.57
+preview_power = 3
+
+[sub_resource type="Resource" id="Cue12"]
+script = ExtResource("2")
+id = &"evade"
+label = "Just evade"
+motion = 4
+anticipation = &"pre_flurry"
+main = &"flurry_lines"
+impact = &""
+aftermath = &"dash_wake"
+windup = 0.08
+active = 0.22
+contact_time = -1
+
+[sub_resource type="Resource" id="Cue13"]
+script = ExtResource("2")
+id = &"guard"
+label = "Guard"
+motion = 6
+anticipation = &"pre_fast"
+main = &"guard_flare"
+impact = &"hit_guard"
+aftermath = &"wake_metal"
+windup = 0.13
+active = 0.13
+contact_time = 0.08
+
+[sub_resource type="Resource" id="Cue14"]
+script = ExtResource("2")
+id = &"parry"
+label = "Parry"
+motion = 6
+anticipation = &"pre_fast"
+main = &"parry_ring"
+impact = &"hit_parry"
+aftermath = &"wake_metal"
+windup = 0.13
+active = 0.12
+contact_time = 0.035
+weight = 1.23
+
+[sub_resource type="Resource" id="Cue15"]
+script = ExtResource("2")
+id = &"stun"
+label = "Stun stars"
+motion = 6
+anticipation = &"pre_fast"
+main = &"stun_star"
+impact = &""
+aftermath = &"wake_metal"
+windup = 0.08
+active = 0.16
+contact_time = -1
+
+[sub_resource type="Resource" id="Cue16"]
+script = ExtResource("2")
+id = &"guard_break"
+label = "Guard break"
+motion = 6
+anticipation = &"pre_heavy"
+main = &"ground_impact"
+impact = &"hit_ground"
+aftermath = &"ground_wake"
+windup = 0.13
+active = 0.16
+contact_time = 0.055
+weight = 1.36
+
+[sub_resource type="Resource" id="Cue17"]
+script = ExtResource("2")
+id = &"shoulder"
+label = "Shoulder / shield hit"
+motion = 4
+anticipation = &"pre_fast"
+main = &"dash_lines"
+impact = &"hit_guard"
+aftermath = &"dash_wake"
+windup = 0.17
+active = 0.12
+contact_time = 0.09
+preview_weapon = &"greatsword"
+
+[sub_resource type="Resource" id="Cue18"]
+script = ExtResource("2")
+id = &"sweep"
+label = "Greatsword sweep"
+motion = 1
+anticipation = &"pre_heavy"
+main = &"main_spin"
+impact = &"hit_heavy"
+aftermath = &"ground_wake"
+windup = 0.33
+active = 0.23
+contact_time = 0.14
+ribbon = true
+width = 1.24
+weight = 1.36
+preview_weapon = &"greatsword"
+
+[sub_resource type="Resource" id="Cue19"]
+script = ExtResource("2")
+id = &"earth"
+label = "Earth cleave"
+motion = 2
+anticipation = &"pre_heavy"
+main = &"earth_wave"
+impact = &"hit_ground"
+aftermath = &"ground_wake"
+windup = 0.3
+active = 0.2
+contact_time = 0.17
+ribbon = true
+weight = 1.28
+preview_weapon = &"greatsword"
+
+[sub_resource type="Resource" id="Cue20"]
+script = ExtResource("2")
+id = &"collapse"
+label = "Collapse slam"
+motion = 2
+anticipation = &"pre_heavy"
+main = &"ground_impact"
+impact = &"hit_ground"
+aftermath = &"ground_wake"
+windup = 0.36
+active = 0.16
+contact_time = 0.09
+ribbon = true
+width = 1.39
+weight = 1.57
+preview_weapon = &"greatsword"
+
+[sub_resource type="Resource" id="Cue21"]
+script = ExtResource("2")
+id = &"charge_step"
+label = "Charge build-up"
+motion = 5
+anticipation = &"pre_charge"
+main = &"charge_ring"
+impact = &""
+aftermath = &"dash_wake"
+windup = 0.22
+active = 1.15
+contact_time = -1
+preview_power = 3
+
+[sub_resource type="Resource" id="Cue22"]
+script = ExtResource("2")
+id = &"critical"
+label = "Critical"
+motion = 6
+anticipation = &"pre_heavy"
+main = &"parry_ring"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.12
+active = 0.14
+contact_time = 0.04
+weight = 1.42
+
+[sub_resource type="Resource" id="Cue23"]
+script = ExtResource("2")
+id = &"jackpot"
+label = "Jackpot"
+motion = 6
+anticipation = &"pre_heavy"
+main = &"ground_impact"
+impact = &"hit_ground"
+aftermath = &"ground_wake"
+windup = 0.12
+active = 0.15
+contact_time = 0.05
+weight = 1.57
+
+[sub_resource type="Resource" id="Layer0"]
+script = ExtResource("3")
+event = &"pre_fast"
+shape = 2
+duration = 0.15
+size = 0.12
+end_size = 0.27
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.85
+zoom = 0.48
+
+[sub_resource type="Resource" id="Layer1"]
+script = ExtResource("3")
+event = &"pre_heavy"
+shape = 2
+duration = 0.2
+size = 0.16
+end_size = 0.36
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 2.06
+zoom = 0.76
+
+[sub_resource type="Resource" id="Layer2"]
+script = ExtResource("3")
+event = &"pre_heavy"
+shape = 1
+duration = 0.23
+size = 0.14
+end_size = 0.53
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.15
+ring_width = 0.16
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer3"]
+script = ExtResource("3")
+event = &"pre_charge"
+shape = 6
+duration = 0.29
+size = 0.3
+end_size = 0.72
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.69
+zoom = 0.82
+
+[sub_resource type="Resource" id="Layer4"]
+script = ExtResource("3")
+event = &"pre_flurry"
+shape = 3
+duration = 0.21
+size = 0.33
+end_size = 1.08
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.83
+zoom = 0.65
+
+[sub_resource type="Resource" id="Layer5"]
+script = ExtResource("3")
+event = &"swing"
+shape = 8
+duration = 0.18
+size = 0.41
+end_size = 1.11
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.67
+offset = Vector3(0, 1.0, 0)
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer6"]
+script = ExtResource("3")
+event = &"swing_finish"
+shape = 1
+duration = 0.27
+size = 0.65
+end_size = 1.79
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.75
+offset = Vector3(0, 1.0, 0)
+ring_width = 0.12
+
+[sub_resource type="Resource" id="Layer7"]
+script = ExtResource("3")
+event = &"swing_heavy"
+shape = 8
+duration = 0.21
+size = 0.5
+end_size = 1.58
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+stretch = Vector3(0.82, 1.0, 1.38)
+energy = 1.8
+offset = Vector3(0, 1.0, 0)
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer8"]
+script = ExtResource("3")
+event = &"main_thrust"
+shape = 8
+duration = 0.2
+size = 0.75
+end_size = 1.52
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+stretch = Vector3(0.82, 1.0, 1.38)
+energy = 2.07
+offset = Vector3(0, 0.88, -0.32)
+
+[sub_resource type="Resource" id="Layer9"]
+script = ExtResource("3")
+event = &"main_thrust"
+shape = 2
+duration = 0.15
+size = 0.14
+end_size = 0.48
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.95
+offset = Vector3(0, 0.93, -1.34)
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer10"]
+script = ExtResource("3")
+event = &"main_spin"
+shape = 1
+duration = 0.29
+size = 0.62
+end_size = 2.14
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.94
+offset = Vector3(0, 1.0, 0)
+ring_width = 0.14
+
+[sub_resource type="Resource" id="Layer11"]
+script = ExtResource("3")
+event = &"main_charge"
+shape = 1
+duration = 0.29
+size = 0.53
+end_size = 2.52
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.4
+offset = Vector3(0, 0.054, 0)
+ring_width = 0.18
+dust = true
+
+[sub_resource type="Resource" id="Layer12"]
+script = ExtResource("3")
+event = &"main_charge"
+shape = 4
+duration = 0.35
+size = 0.41
+end_size = 1.27
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.7
+offset = Vector3(0, 1.0, 0)
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer13"]
+script = ExtResource("3")
+event = &"main_vertical"
+shape = 8
+duration = 0.23
+size = 0.67
+end_size = 1.4
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.92
+offset = Vector3(0, 1.0, 0)
+tilt = 0.38
+
+[sub_resource type="Resource" id="Layer14"]
+script = ExtResource("3")
+event = &"ground_impact"
+shape = 1
+duration = 0.4
+size = 0.55
+end_size = 3.12
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.02
+offset = Vector3(0, 0.054, 0)
+ring_width = 0.14
+dust = true
+
+[sub_resource type="Resource" id="Layer15"]
+script = ExtResource("3")
+event = &"dash_lines"
+shape = 8
+duration = 0.23
+size = 0.62
+end_size = 1.52
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.61
+offset = Vector3(0, 0.36, -0.32)
+directional_dust = true
+dust = true
+
+[sub_resource type="Resource" id="Layer16"]
+script = ExtResource("3")
+event = &"flurry_lines"
+shape = 8
+duration = 0.28
+size = 0.78
+end_size = 1.72
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 2.38
+stretch = Vector3(0.82, 1.0, 1.38)
+offset = Vector3(0, 1.0, 0)
+
+[sub_resource type="Resource" id="Layer17"]
+script = ExtResource("3")
+event = &"flurry_lines"
+shape = 1
+duration = 0.37
+size = 0.59
+end_size = 1.79
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.75
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.11
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer18"]
+script = ExtResource("3")
+event = &"guard_flare"
+shape = 2
+duration = 0.23
+size = 0.3
+end_size = 0.65
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.12
+offset = Vector3(0, 1.0, 0)
+
+[sub_resource type="Resource" id="Layer19"]
+script = ExtResource("3")
+event = &"parry_ring"
+shape = 1
+duration = 0.31
+size = 0.33
+end_size = 2.28
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.18
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.13
+
+[sub_resource type="Resource" id="Layer20"]
+script = ExtResource("3")
+event = &"stun_star"
+shape = 2
+duration = 0.49
+size = 0.16
+end_size = 0.18
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.65
+offset = Vector3(0, 2.00, 0)
+
+[sub_resource type="Resource" id="Layer21"]
+script = ExtResource("3")
+event = &"earth_wave"
+shape = 8
+duration = 0.43
+size = 0.86
+end_size = 1.02
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.31
+offset = Vector3(0, 0.054, 0)
+follows_wave = true
+stretch = Vector3(0.82, 1.0, 1.38)
+dust = true
+directional_dust = true
+
+[sub_resource type="Resource" id="Layer22"]
+script = ExtResource("3")
+event = &"earth_wave"
+shape = 5
+duration = 0.65
+size = 0.73
+end_size = 0.82
+color = Color(0.14, 0.09, 0.06, 0.55)
+offset = Vector3(0, 0.012, 0)
+follows_wave = true
+extra_layer = true
+minimum_quality = 1
+
+[sub_resource type="Resource" id="Layer23"]
+script = ExtResource("3")
+event = &"charge_ring"
+shape = 1
+duration = 0.39
+size = 0.58
+end_size = 1.88
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+offset = Vector3(0, 0.054, 0)
+energy = 1.92
+ring_width = 0.13
+dust = true
+
+[sub_resource type="Resource" id="Layer24"]
+script = ExtResource("3")
+event = &"hit"
+shape = 2
+duration = 0.029
+size = 0.37
+end_size = 0.34040000000000004
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 3.2
+offset = Vector3(0, 1.0, 0)
+shake = 0.084
+hitstop = 0.042
+zoom = 1.8
+blur = 0.035
+flash = 0.1
+
+[sub_resource type="Resource" id="Layer25"]
+script = ExtResource("3")
+event = &"hit"
+shape = 3
+duration = 0.22
+size = 0.2812
+end_size = 0.999
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 2.16
+offset = Vector3(0, 1.0, 0)
+delay = 0.014
+
+[sub_resource type="Resource" id="Layer26"]
+script = ExtResource("3")
+event = &"hit"
+shape = 1
+duration = 0.29
+size = 0.3182
+end_size = 1.147
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.73
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.16
+delay = 0.016
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer27"]
+script = ExtResource("3")
+event = &"hit_heavy"
+shape = 2
+duration = 0.029
+size = 0.57
+end_size = 0.5244
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 3.2
+offset = Vector3(0, 1.0, 0)
+shake = 0.19
+hitstop = 0.074
+zoom = 3.6
+blur = 0.065
+flash = 0.18
+
+[sub_resource type="Resource" id="Layer28"]
+script = ExtResource("3")
+event = &"hit_heavy"
+shape = 3
+duration = 0.22
+size = 0.4332
+end_size = 1.539
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.16
+offset = Vector3(0, 1.0, 0)
+delay = 0.014
+
+[sub_resource type="Resource" id="Layer29"]
+script = ExtResource("3")
+event = &"hit_heavy"
+shape = 1
+duration = 0.29
+size = 0.49019999999999997
+end_size = 1.767
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.73
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.16
+delay = 0.016
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer30"]
+script = ExtResource("3")
+event = &"hit_ground"
+shape = 2
+duration = 0.029
+size = 0.62
+end_size = 0.5704
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 3.2
+offset = Vector3(0, 1.0, 0)
+shake = 0.22
+hitstop = 0.083
+zoom = 4.5
+blur = 0.074
+flash = 0.18
+
+[sub_resource type="Resource" id="Layer31"]
+script = ExtResource("3")
+event = &"hit_ground"
+shape = 3
+duration = 0.22
+size = 0.4712
+end_size = 1.6740000000000002
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.16
+offset = Vector3(0, 1.0, 0)
+delay = 0.014
+
+[sub_resource type="Resource" id="Layer32"]
+script = ExtResource("3")
+event = &"hit_ground"
+shape = 1
+duration = 0.29
+size = 0.5332
+end_size = 1.922
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.73
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.16
+delay = 0.016
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer33"]
+script = ExtResource("3")
+event = &"hit_guard"
+shape = 2
+duration = 0.029
+size = 0.28
+end_size = 0.25760000000000005
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 3.2
+offset = Vector3(0, 1.0, 0)
+shake = 0.05
+hitstop = 0.023
+zoom = 0.78
+blur = 0.026
+flash = 0.18
+
+[sub_resource type="Resource" id="Layer34"]
+script = ExtResource("3")
+event = &"hit_guard"
+shape = 3
+duration = 0.22
+size = 0.21280000000000002
+end_size = 0.7560000000000001
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 2.16
+offset = Vector3(0, 1.0, 0)
+delay = 0.014
+
+[sub_resource type="Resource" id="Layer35"]
+script = ExtResource("3")
+event = &"hit_guard"
+shape = 1
+duration = 0.29
+size = 0.24080000000000001
+end_size = 0.8680000000000001
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.73
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.16
+delay = 0.016
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer36"]
+script = ExtResource("3")
+event = &"hit_parry"
+shape = 2
+duration = 0.029
+size = 0.55
+end_size = 0.5060000000000001
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 3.2
+offset = Vector3(0, 1.0, 0)
+shake = 0.14
+hitstop = 0.054
+zoom = 2.8
+blur = 0.05
+flash = 0.18
+
+[sub_resource type="Resource" id="Layer37"]
+script = ExtResource("3")
+event = &"hit_parry"
+shape = 3
+duration = 0.22
+size = 0.41800000000000004
+end_size = 1.4850000000000003
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 2.16
+offset = Vector3(0, 1.0, 0)
+delay = 0.014
+
+[sub_resource type="Resource" id="Layer38"]
+script = ExtResource("3")
+event = &"hit_parry"
+shape = 1
+duration = 0.29
+size = 0.47300000000000003
+end_size = 1.7050000000000003
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.73
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+ring_width = 0.16
+delay = 0.016
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer39"]
+script = ExtResource("3")
+event = &"wake"
+shape = 4
+duration = 0.31
+size = 0.24
+end_size = 0.75
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.24
+offset = Vector3(0, 1.0, 0)
+delay = 0.075
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer40"]
+script = ExtResource("3")
+event = &"wake_heavy"
+shape = 6
+duration = 0.39
+size = 0.27
+end_size = 1.21
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.25
+offset = Vector3(0, 0.054, 0)
+delay = 0.1
+dust = true
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer41"]
+script = ExtResource("3")
+event = &"wake_metal"
+shape = 4
+duration = 0.36
+size = 0.2
+end_size = 0.71
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.42
+offset = Vector3(0, 1.0, 0)
+delay = 0.04
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer42"]
+script = ExtResource("3")
+event = &"dash_wake"
+shape = 7
+duration = 0.22
+size = 0.71
+end_size = 0.99
+color = Color(0.57, 0.79, 1, 0.18)
+accent = Color(0.35, 0.64, 1, 0.16)
+energy = 1.09
+offset = Vector3(0, 1.0, 0)
+delay = 0.045
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer43"]
+script = ExtResource("3")
+event = &"dash_wake"
+shape = 7
+duration = 0.22
+size = 0.57
+end_size = 0.89
+color = Color(0.46, 0.73, 1, 0.13)
+accent = Color(0.29, 0.61, 1, 0.17)
+energy = 1.1
+offset = Vector3(0, 0.83, -0.54)
+delay = 0.091
+extra_layer = true
+minimum_quality = 2
+
+[sub_resource type="Resource" id="Layer44"]
+script = ExtResource("3")
+event = &"ground_wake"
+shape = 5
+duration = 0.82
+size = 1.4
+end_size = 1.86
+color = Color(0.13, 0.085, 0.065, 0.67)
+offset = Vector3(0, 0.012, 0)
+delay = 0.036
+extra_layer = true
+minimum_quality = 1
+
+[sub_resource type="Resource" id="Layer45"]
+script = ExtResource("3")
+event = &"ground_wake"
+shape = 4
+duration = 0.41
+size = 0.51
+end_size = 1.9
+color = Color(0.72, 0.64, 0.53, 0.38)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.18
+offset = Vector3(0, 0.054, 0)
+dust = true
+delay = 0.075
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer46"]
+script = ExtResource("3")
+event = &"enchant_light"
+shape = 1
+duration = 0.29
+size = 0.29
+end_size = 1.08
+color = Color(1, 1, 1, 0.88)
+accent = Color(1, 0.64, 0.29, 0.70)
+energy = 1.8
+offset = Vector3(0, 1.0, 0)
+tilt = 1.57
+extra_layer = true
+
+[sub_resource type="Resource" id="Layer47"]
+script = ExtResource("3")
+event = &"enchant_dark"
+shape = 9
+duration = 0.37
+size = 0.43
+end_size = 1.16
+color = Color(0.62, 0.42, 0.90, 0.5)
+accent = Color(0.45, 0.22, 0.73, 0.46)
+energy = 1.31
+offset = Vector3(0, 1.0, 0)
+extra_layer = true
+drift = Vector3(0.0, 0.57, 0.0)
+
+[sub_resource type="Resource" id="Layer48"]
+script = ExtResource("3")
+event = &"rush_stop"
+shape = 1
+duration = 0.22
+size = 0.32
+end_size = 1.11
+color = Color(1, 1, 1, 0.88)
+accent = Color(0.39, 0.76, 1, 0.58)
+energy = 1.3
+offset = Vector3(0, 0.054, 0)
+ring_width = 0.13
+
+[sub_resource type="Resource" id="Layer49"]
+script = ExtResource("3")
+event = &"jump_rise"
+shape = 7
+duration = 0.23
+size = 0.74
+end_size = 1.05
+color = Color(0.39, 0.70, 1, 0.19)
+energy = 1.14
+offset = Vector3(0, 1.0, 0)
+extra_layer = true
+
+[sub_resource type="Resource" id="ChargeThrust"]
+script = ExtResource("2")
+id = &"charge_thrust"
+label = "Charged spear thrust"
+motion = 3
+anticipation = &"pre_charge"
+main = &"main_thrust"
+impact = &"hit_heavy"
+aftermath = &"wake_heavy"
+windup = 0.22
+active = 0.19
+contact_time = 0.14
+ribbon = true
+width = 1.08
+weight = 1.36
+preview_power = 3
+preview_weapon = &"spear"
+
+[sub_resource type="Resource" id="FlurryEchoA"]
+script = ExtResource("3")
+event = &"flurry_lines"
+shape = 8
+duration = 0.25
+size = 0.62
+end_size = 1.64
+accent = Color(0.33, 0.68, 1, 0.54)
+color = Color(0.88, 0.97, 1, 0.65)
+offset = Vector3(0.21, 1.02, -0.60)
+energy = 1.68
+delay = 0.054
+extra_layer = true
+minimum_quality = 1
+
+[sub_resource type="Resource" id="FlurryEchoB"]
+script = ExtResource("3")
+event = &"flurry_lines"
+shape = 8
+duration = 0.22
+size = 0.54
+end_size = 1.37
+accent = Color(0.44, 0.80, 1, 0.48)
+color = Color(0.90, 0.96, 1, 0.58)
+offset = Vector3(-0.28, 0.91, -0.80)
+energy = 1.46
+delay = 0.108
+extra_layer = true
+minimum_quality = 2
+
+[sub_resource type="Resource" id="ShieldBash"]
+script = ExtResource("2")
+id = &"shield_bash"
+label = "Shield bash (preview)"
+motion = 4
+anticipation = &"pre_fast"
+main = &"guard_flare"
+impact = &"hit_guard"
+aftermath = &"wake_metal"
+windup = 0.16
+active = 0.17
+contact_time = 0.075
+weight = 1.12
+
+[resource]
+script = ExtResource("1")
+cues = Array[ExtResource("2")]([SubResource("Cue0"), SubResource("Cue1"), SubResource("Cue2"), SubResource("Cue3"), SubResource("Cue4"), SubResource("Cue5"), SubResource("Cue6"), SubResource("Cue7"), SubResource("Cue8"), SubResource("Cue9"), SubResource("Cue10"), SubResource("Cue11"), SubResource("Cue12"), SubResource("Cue13"), SubResource("Cue14"), SubResource("Cue15"), SubResource("Cue16"), SubResource("Cue17"), SubResource("Cue18"), SubResource("Cue19"), SubResource("Cue20"), SubResource("Cue21"), SubResource("Cue22"), SubResource("Cue23"), SubResource("ChargeThrust"), SubResource("ShieldBash")])
+layers = Array[ExtResource("3")]([SubResource("Layer0"), SubResource("Layer1"), SubResource("Layer2"), SubResource("Layer3"), SubResource("Layer4"), SubResource("Layer5"), SubResource("Layer6"), SubResource("Layer7"), SubResource("Layer8"), SubResource("Layer9"), SubResource("Layer10"), SubResource("Layer11"), SubResource("Layer12"), SubResource("Layer13"), SubResource("Layer14"), SubResource("Layer15"), SubResource("Layer16"), SubResource("Layer17"), SubResource("Layer18"), SubResource("Layer19"), SubResource("Layer20"), SubResource("Layer21"), SubResource("Layer22"), SubResource("Layer23"), SubResource("Layer24"), SubResource("Layer25"), SubResource("Layer26"), SubResource("Layer27"), SubResource("Layer28"), SubResource("Layer29"), SubResource("Layer30"), SubResource("Layer31"), SubResource("Layer32"), SubResource("Layer33"), SubResource("Layer34"), SubResource("Layer35"), SubResource("Layer36"), SubResource("Layer37"), SubResource("Layer38"), SubResource("Layer39"), SubResource("Layer40"), SubResource("Layer41"), SubResource("Layer42"), SubResource("Layer43"), SubResource("Layer44"), SubResource("Layer45"), SubResource("Layer46"), SubResource("Layer47"), SubResource("Layer48"), SubResource("Layer49"), SubResource("FlurryEchoA"), SubResource("FlurryEchoB")])
+weapon_colors = {&"sword": Color(0.36, 0.72, 1, 1), &"greatsword": Color(0.37, 0.68, 1, 1), &"spear": Color(0.37, 0.91, 0.76, 1)}
+enchant_colors = {&"light": Color(1, 0.76, 0.30, 1), &"dark": Color(0.67, 0.36, 1, 1)}
+tier_scale = 0.032
+tier_energy = 0.085
+brightness_cap = 3.7
+camera_trauma_decay = 2.45
+camera_shake = Vector2(0.20, 0.12)
+camera_push = 0.26
+flash_time = 0.029
+light_time = 0.095
+light_energy = 1.12
+light_range = 2.9
+cull_distance = 24.0
+view_margin = 0.11
+impact_particle_counts = PackedInt32Array(0, 10, 18)
+impact_emitter_limit = 3
+rock_counts = PackedInt32Array(0, 4, 8)
+rock_limit = 20
+spark_lifetime = 0.31
+spark_velocity = Vector2(3.1, 6.4)
+spark_drag = 3.6
+spark_gravity = 3.9
+rock_lifetime = 0.47
+rock_gravity = 13.5
+stone_tint = Color(0.58, 0.49, 0.38, 1)
+dark_dust_tint = Color(0.42, 0.18, 0.61, 1)
+impact_slow_rate = 0.08
+charge_inflow_speed = 3.5
+charge_inflow_radius = 0.46
+flurry_screen_time = 0.25
+contact_offset = 0.38

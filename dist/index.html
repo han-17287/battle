@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111716">
+<title>Stonecourt</title>
+<style>
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background:#111716; color:#f6ecd6 }
+*,*::before,*::after { box-sizing:border-box }
+body { margin:0; min-height:100svh; overflow:hidden }
+canvas { display:block; width:100vw; height:100svh; outline:none; touch-action:none }
+.start {
+ position:fixed; inset:0; display:grid; place-items:center; padding:1.5rem;
+ background:radial-gradient(ellipse at 72% 24%,#4c4c36 0,transparent 56%),
+ linear-gradient(150deg,#262c22,#111716 70%);
+}
+.start[hidden],progress[hidden] { display:none }
+.card { width:min(100%, 38rem); border:1px solid #696348; border-top:3px solid #bd985d;
+ padding:clamp(1.5rem,6vw,3.6rem); background:#171d18; box-shadow:0 1.3rem 4rem #0006 }
+h1 { font:500 clamp(2.8rem,10vw,5rem)/1 Georgia,serif; margin:0 0 .75rem; letter-spacing:-.055em }
+p { margin:0 0 1.25rem; color:#cec5ae }
+button { background:#e3bb77; color:#241b11; border:0; border-radius:.18rem; padding:.86rem 1.5rem; font:700 1rem system-ui,sans-serif; cursor:pointer }
+button:hover { background:#f4d495 } button:focus-visible { outline:3px solid #fff0d0; outline-offset:4px }
+button:disabled { opacity:.65; cursor:wait }
+.controls { display:flex; flex-wrap:wrap; gap:.6rem .9rem; margin:1.5rem 0 0; color:#cec5ae; font-size:.85rem }
+kbd { background:#30382a; color:#fff1d8; border:1px solid #60694f; border-radius:.2rem; padding:.1rem .35rem }
+#status { margin:.8rem 0 0; min-height:1.5rem; font-size:.88rem }
+#status:empty { display:none }
+progress { display:block; width:100%; margin:.85rem 0 0; accent-color:#e3bb77 }
+</style>
+</head>
+<body>
+<canvas id="canvas" aria-label="Stonecourt 결투장"></canvas>
+<section id="start" class="start" aria-label="게임 시작">
+  <div class="card">
+    <h1>Stonecourt</h1>
+    <p>성 안뜰에서 펼치는 3판 2선승 검술 대련</p>
+    <button id="play" type="button">대련 시작</button>
+    <progress id="progress" hidden aria-label="게임 다운로드 진행률"></progress>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="controls" aria-label="조작 키">
+      <span><kbd>WASD</kbd> 이동</span>
+      <span><kbd>마우스</kbd> 시점</span>
+      <span><kbd>J</kbd> 공격</span>
+      <span><kbd>K</kbd> 회피</span>
+      <span><kbd>F</kbd> 가드</span>
+      <span><kbd>R</kbd> 패링</span>
+      <span><kbd>Q</kbd> 락온</span>
+      <span><kbd>F9</kbd> 친구 대전·장비</span>
+    </div>
+  </div>
+</section>
+<noscript>게임을 실행하려면 JavaScript를 켜세요.</noscript>
+<script src="hosted.js"></script>
+<script src="index.js"></script>
+<script>
+const engineConfig = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":310488,"index.wasm":10079361},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+if (globalThis.stonecourtMatchEndpoint) {
+  engineConfig.args = [...engineConfig.args, "--", "--hosted=" + globalThis.stonecourtMatchEndpoint];
+}
+const game = new Engine(engineConfig);
+const play = document.querySelector("#play");
+const progress = document.querySelector("#progress");
+const status = document.querySelector("#status");
+const canvas = document.querySelector("#canvas");
+
+function fitCanvas() {
+  const scale = Math.min(1, 960 / innerWidth, 540 / innerHeight);
+  canvas.width = Math.max(1, Math.round(innerWidth * scale));
+  canvas.height = Math.max(1, Math.round(innerHeight * scale));
+}
+fitCanvas();
+
+play.addEventListener("click", async () => {
+  const missing = Engine.getMissingFeatures({threads: false});
+  if (missing.length || typeof DecompressionStream !== "function") {
+    status.textContent = "WebGL 2.0을 지원하는 최신 데스크톱 브라우저에서 열어 주세요.";
+    return;
+  }
+  play.disabled = true;
+  status.textContent = "게임을 불러오는 중…";
+  progress.hidden = false;
+  try {
+    await game.startGame({
+      onProgress(done, total) {
+        if (total > 0) {
+          progress.max = total;
+          progress.value = done;
+        }
+      }
+    });
+    addEventListener("resize", fitCanvas);
+    document.querySelector("#start").hidden = true;
+    canvas.focus();
+  } catch (error) {
+    console.error(error);
+    status.textContent = "게임을 불러오지 못했습니다. 페이지를 새로고침해 다시 시도해 주세요.";
+    progress.hidden = true;
+  }
+});
+</script>
+</body>
+</html>
+

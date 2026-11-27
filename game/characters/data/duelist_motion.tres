@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/duelist_animation_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+startup_end = 0.35
+active_end = 0.64
+stride_hz = 1.78
+pose_blend = 52.0
+intro_length = 0.55
+intro_fov = 5.0
+result_length = 0.85
+death_visual_rate = 0.48
+drop_velocity = Vector3(0.92, 1.25, 0.44)
+drop_bounce = 0.24
+draw_lengths = {&"Idle": 2.1, &"Move": 0.61, &"Strafe": 0.65, &"Draw": 0.55, &"Light1": 0.54, &"Light2": 0.53, &"Light3": 0.68, &"Charge": 1.10, &"ChargeRelease": 0.74, &"Spin": 0.73, &"Thrust": 0.54, &"Jump": 1.12, &"Dodge": 0.42, &"Rush": 0.56, &"Flurry": 0.64, &"Guard": 0.48, &"Parry": 0.52, &"Stun": 0.78, &"Hitstun": 0.35, &"GuardBreak": 0.88, &"Shoulder": 0.54, &"Sweep": 1.05, &"Earth": 0.94, &"Collapse": 1.45, &"Victory": 1.12, &"Defeat": 1.0, &"Dead": 1.13}

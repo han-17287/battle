@@ -1,0 +1,108 @@
+[gd_resource type="Resource" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="Light1"]
+script = ExtResource("2")
+damage = 9.0
+startup = 0.11
+active = 0.09
+recovery = 0.17
+reach = 2.0
+width = 0.76
+height = 1.19
+lunge = 2.3
+stamina_cost = 0.0
+
+[sub_resource type="Resource" id="Light2"]
+script = ExtResource("2")
+damage = 10.0
+startup = 0.12
+active = 0.09
+recovery = 0.19
+reach = 2.15
+width = 0.79
+height = 1.23
+lunge = 2.7
+stamina_cost = 0.0
+
+[sub_resource type="Resource" id="Light3"]
+script = ExtResource("2")
+damage = 12.0
+startup = 0.14
+active = 0.1
+recovery = 0.23
+reach = 2.35
+width = 0.85
+height = 1.27
+lunge = 3.0
+stamina_cost = 0.0
+
+[sub_resource type="Resource" id="Charge"]
+script = ExtResource("2")
+damage = 15.0
+startup = 0.16
+active = 0.14
+recovery = 0.41
+reach = 2.42
+width = 0.86
+height = 1.4
+lunge = 5.1
+stamina_cost = 0.0
+armor_break_charge_level = 3
+
+[sub_resource type="Resource" id="Back"]
+script = ExtResource("2")
+damage = 16.0
+startup = 0.19
+active = 0.14
+recovery = 0.46
+reach = 2.48
+width = 0.96
+height = 1.4
+lunge = 4.7
+stamina_cost = 0.0
+armor_break_charge_level = 3
+
+[sub_resource type="Resource" id="Jump"]
+script = ExtResource("2")
+damage = 16.0
+startup = 0.26
+active = 0.22
+recovery = 0.54
+reach = 2.02
+width = 0.96
+height = 1.47
+lunge = 3.6
+stamina_cost = 14.0
+light_impact = false
+
+[sub_resource type="Resource" id="Rush"]
+script = ExtResource("2")
+damage = 14.0
+startup = 0.14
+active = 0.14
+recovery = 0.32
+reach = 2.44
+width = 0.87
+height = 1.28
+lunge = 7.0
+stamina_cost = 18.0
+
+[resource]
+script = ExtResource("1")
+id = &"spear"
+label = "Spear"
+movement_scale = 1.04
+guard_unlock = -1
+parry_unlock = -1
+combo_unlock = PackedInt32Array(0, 0, 0)
+blade_scale = Vector3(0.94, 1.20, 0.85)
+glow_color = Color(0.43, 0.93, 0.75, 1)
+light_attacks = Array[ExtResource("2")]([SubResource("Light1"), SubResource("Light2"), SubResource("Light3")])
+charge_forward = SubResource("Charge")
+charge_back = SubResource("Back")
+jump = SubResource("Jump")
+rush = SubResource("Rush")
+rest_rotation_degrees = Vector3(14, 0, -49)
