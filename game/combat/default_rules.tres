@@ -95,6 +95,7 @@ jump = SubResource("Jump")
 rush = SubResource("Rush")
 max_hp = 100.0
 round_pause = 2.25
+match_result_seconds = 3.0
 wins_required = 2
 max_stamina = 100.0
 max_shield = 100.0

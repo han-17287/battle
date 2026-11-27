@@ -64,6 +64,16 @@ const play = document.querySelector("#play");
 const progress = document.querySelector("#progress");
 const status = document.querySelector("#status");
 const canvas = document.querySelector("#canvas");
+const start = document.querySelector("#start");
+let gameLoaded = false;
+
+globalThis.stonecourtReturnHome = () => {
+  start.hidden = false;
+  progress.hidden = true;
+  status.textContent = "대전이 끝났습니다.";
+  play.disabled = false;
+  play.focus();
+};
 
 function fitCanvas() {
   const scale = Math.min(1, 960 / innerWidth, 540 / innerHeight);
@@ -73,6 +83,12 @@ function fitCanvas() {
 fitCanvas();
 
 play.addEventListener("click", async () => {
+  if (gameLoaded) {
+    start.hidden = true;
+    canvas.focus();
+    dispatchEvent(new Event("stonecourt:resume"));
+    return;
+  }
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length || typeof DecompressionStream !== "function") {
     status.textContent = "WebGL 2.0을 지원하는 최신 데스크톱 브라우저에서 열어 주세요.";
@@ -91,7 +107,8 @@ play.addEventListener("click", async () => {
       }
     });
     addEventListener("resize", fitCanvas);
-    document.querySelector("#start").hidden = true;
+    gameLoaded = true;
+    start.hidden = true;
     canvas.focus();
   } catch (error) {
     console.error(error);

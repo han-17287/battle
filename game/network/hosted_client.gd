@@ -42,18 +42,21 @@ func _process(_delta: float) -> void:
 	if not active():
 		return
 	_socket.poll()
+	while active() and _socket.get_available_packet_count() > 0:
+		_handle(Protocol.read(_socket))
+	if not active():
+		return
 	var now := Time.get_ticks_msec()
 	if _socket.get_ready_state() == WebSocketPeer.STATE_OPEN:
 		if not _sent_join:
 			Protocol.send(_socket, _request)
 			_sent_join = true
-		while active() and _socket.get_available_packet_count() > 0:
-			_handle(Protocol.read(_socket))
-		if active() and now >= _ping_at:
+		if now >= _ping_at:
 			_ping_at = now + 1000
 			Protocol.send(_socket, [&"ping", now])
 	elif _socket.get_ready_state() == WebSocketPeer.STATE_CLOSED:
-		close("Connection lost · practice", false)
+		var reason := _socket.get_close_reason()
+		close("Connection lost · practice" if reason.is_empty() else reason, false)
 	if active() and _deadline > 0 and now > _deadline:
 		close("Server timed out · practice")
 
@@ -89,10 +92,6 @@ func send_input(sequence: int, levels: Array, edges: Array) -> void:
 	if edges.is_empty() and _socket.get_current_outbound_buffered_amount() > Protocol.MAX_QUEUED_BYTES / 2:
 		return
 	Protocol.send(_socket, [&"input", sequence, levels[0], levels[1], levels[2], edges])
-
-func request_rematch() -> void:
-	if active():
-		Protocol.send(_socket, [&"rematch"])
 
 func close(note := "Returned to practice", send_close := true) -> void:
 	if not active():

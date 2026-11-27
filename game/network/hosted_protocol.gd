@@ -7,6 +7,7 @@ const SNAPSHOT_STRIDE := 3
 const INPUT_STRIDE := 3
 const EDGE_LIMIT := 32
 const VERSION := 1
+const MATCH_FINISHED := "Match finished"
 
 static func valid_code(code: String) -> bool:
 	if code.length() != 6:

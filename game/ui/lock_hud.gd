@@ -56,6 +56,7 @@ func _ready() -> void:
 	_trace.add_theme_color_override("font_color", Color("#f9d99b"))
 	rows.add_child(_trace)
 	_make_options()
+	duel.returning_to_home.connect(_options.hide)
 	duel.visual.connect(_on_effect)
 
 func _apply_cosmetic_quality() -> void:

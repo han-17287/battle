@@ -27,7 +27,7 @@ class Room:
 	var viewport: SubViewport
 	var duel: Node
 	var clients: Array[Client] = []
-	var rematch_votes: Array[int] = []
+	var finished := false
 	var expires: int
 
 class Router extends Node:
@@ -75,20 +75,29 @@ class Router extends Node:
 				if not packet.is_empty():
 					_handle(client, packet, now)
 		for code in rooms.keys():
-			if now >= rooms[code].expires:
-				_close_room(code, "Room expired · create another")
+			var room := rooms[code]
+			if now >= room.expires:
+				_close_room(code, Protocol.MATCH_FINISHED if room.finished else "Room expired · create another")
 
 	func _physics_process(_delta: float) -> void:
 		tick += 1
 		for room in rooms.values():
 			if room.clients.size() != 2:
 				continue
+			if room.finished:
+				if tick % Protocol.SNAPSHOT_STRIDE == 0:
+					_snapshot(room)
+				continue
 			for client in room.clients:
 				if not client.idle_cleared and tick - client.last_input >= 30:
 					room.duel.hosted_clear_input(client.seat)
 					client.idle_cleared = true
 			room.duel.hosted_step()
-			if tick % Protocol.SNAPSHOT_STRIDE == 0:
+			if room.duel.hosted_match_finished():
+				room.finished = true
+				room.expires = Time.get_ticks_msec() + ceili(room.duel.first.combat.rules.match_result_seconds * 1000)
+				_snapshot(room)
+			elif tick % Protocol.SNAPSHOT_STRIDE == 0:
 				_snapshot(room)
 
 	func _handle(client: Client, packet: Array, now: int) -> void:
@@ -101,7 +110,7 @@ class Router extends Node:
 			return
 		match packet[0]:
 			&"input":
-				if room.clients.size() != 2 or packet.size() != 6 or not packet[1] is int \
+				if room.clients.size() != 2 or room.finished or packet.size() != 6 or not packet[1] is int \
 						or packet[1] <= client.ack or not packet[2] is Vector2 or not packet[3] is float \
 						or not packet[4] is bool or not packet[5] is Array:
 					return
@@ -112,13 +121,6 @@ class Router extends Node:
 			&"ping":
 				if packet.size() == 2 and packet[1] is int:
 					Protocol.send(client.socket, [&"pong", packet[1]])
-			&"rematch":
-				if room.clients.size() == 2 and room.duel.hosted_match_finished():
-					if not room.rematch_votes.has(client.seat):
-						room.rematch_votes.append(client.seat)
-					if room.rematch_votes.size() == 2:
-						room.rematch_votes.clear()
-						room.duel.hosted_reset()
 
 	func _handshake(client: Client, packet: Array, now: int) -> void:
 		if packet.size() != 5 or packet[0] != &"hello" or packet[1] != Protocol.VERSION \
@@ -211,14 +213,16 @@ class Router extends Node:
 		client.closing = true
 		client.last_seen = Time.get_ticks_msec()
 		Protocol.send(client.socket, [&"error", note])
-		client.socket.close()
+		client.socket.close(1000, note)
 
 	func _remove(client: Client) -> void:
 		var code := client.room
 		clients.erase(client)
 		client.socket.close()
 		if not code.is_empty():
-			_close_room(code, "Opponent left · practice")
+			var room: Room = rooms.get(code)
+			if room != null:
+				_close_room(code, Protocol.MATCH_FINISHED if room.finished else "Opponent left · practice")
 
 	func _close_room(code: String, note: String) -> void:
 		var room: Room = rooms.get(code)

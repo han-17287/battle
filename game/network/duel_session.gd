@@ -12,6 +12,7 @@ const NETWORK_STRIDE := 2
 const INPUT_TIMEOUT_TICKS := 30
 
 signal visual(kind: StringName, point: Vector3, direction: Vector3, power: int, fighter: int, tier: int)
+signal returning_to_home
 @onready var first: Player = $"../Player"
 @onready var second: Player = $"../Dummy"
 
@@ -42,6 +43,9 @@ var _last_client_tick := 0
 var _practice_clock := 0
 var _spawn_a: Vector3
 var _spawn_b: Vector3
+var _home_at := 0
+var _web_window: JavaScriptObject
+var _web_resume: JavaScriptObject
 
 func _ready() -> void:
 	process_physics_priority = 100
@@ -70,6 +74,9 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		status = "Web sparring"
 		practice_enemy = true
+		_web_window = JavaScriptBridge.get_interface("window")
+		_web_resume = JavaScriptBridge.create_callback(_resume_from_web_home)
+		_web_window.addEventListener("stonecourt:resume", _web_resume)
 	var args := _arguments()
 	hosted_endpoint = args.get("hosted", ProjectSettings.get_setting("stonecourt/hosted_server", ""))
 	if uses_hosted():
@@ -96,7 +103,10 @@ func _ready() -> void:
 	first.combat.equip(StringName(args.get("weapon", "sword")))
 	second.combat.equip(StringName(args.get("rival-weapon", "sword")))
 	_practice_rival = second.combat.weapon.id
-	if args.has("tier"):
+	if OS.has_feature("web"):
+		for fighter: Player in [first, second]:
+			fighter.combat.tier = fighter.combat.rules.max_weapon_tier()
+	elif args.has("tier"):
 		_set_loadout(int(args["tier"]), StringName(args.get("enchant", "none")))
 	if args.has("trace"):
 		first.combat.trace = true
@@ -105,6 +115,35 @@ func _ready() -> void:
 		start_host(args["host"], String(args.get("bind", "127.0.0.1")))
 	elif args.has("join"):
 		start_guest(args["join"], String(args.get("ip", "127.0.0.1")))
+
+func _exit_tree() -> void:
+	if _web_window != null:
+		_web_window.removeEventListener("stonecourt:resume", _web_resume)
+
+func _resume_from_web_home(_args: Array) -> void:
+	get_tree().paused = false
+	local.activate_camera()
+
+func _schedule_web_home() -> void:
+	if _web_window != null and _home_at == 0:
+		_home_at = _clock + maxi(1, ceili(first.combat.rules.match_result_seconds * Engine.physics_ticks_per_second))
+
+func _return_to_web_home() -> void:
+	_home_at = 0
+	if guest:
+		leave_hosted()
+		_leave_guest()
+	else:
+		_reset_match()
+	room = ""
+	status = "Web sparring"
+	practice_enemy = true
+	_practice_clock = 0
+	local.ui_open = false
+	local._release_mouse()
+	returning_to_home.emit()
+	get_tree().paused = true
+	_web_window.stonecourtReturnHome()
 
 func _arguments() -> Dictionary:
 	var args: Dictionary = {}
@@ -115,7 +154,7 @@ func _arguments() -> Dictionary:
 
 func _set_loadout(tier: int, enchant: StringName) -> void:
 	for fighter: Player in [first, second]:
-		fighter.combat.tier = clampi(tier, 0, fighter.combat.rules.tier_damage_gain.size() - 1)
+		fighter.combat.tier = clampi(tier, 0, fighter.combat.rules.max_weapon_tier())
 		fighter.combat.enchant = enchant if enchant in [&"light", &"dark"] else &"none"
 
 func select_weapon(id: StringName, rival := false) -> void:
@@ -239,12 +278,20 @@ func _hosted_accepted(seat: int, code: String) -> void:
 	round_status = ""
 
 func _hosted_disconnected(note: String) -> void:
+	if note == HostedProtocol.MATCH_FINISHED and _web_window != null:
+		if not hosted_match_finished():
+			round_status = note
+		_schedule_web_home()
+	if _home_at != 0:
+		return
 	_leave_guest()
 	room = ""
 	status = note
 
 func _hosted_snapshot(packet: Array) -> void:
 	_receive_world(packet[1], packet[2], packet[3], packet[4], packet[5], packet[6])
+	if hosted_match_finished():
+		_schedule_web_home()
 
 func _hosted_effect(packet: Array) -> void:
 	_receive_effect(packet[1], packet[2], packet[3], packet[4], packet[5], packet[6], packet[7])
@@ -312,6 +359,10 @@ func _leave_guest() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_clock += 1
+	if _home_at != 0:
+		if _clock >= _home_at:
+			_return_to_web_home()
+		return
 	if Input.is_action_just_pressed(&"trace_combat"):
 		local.combat.trace = not local.combat.trace
 		if not guest:
@@ -328,8 +379,6 @@ func _physics_process(_delta: float) -> void:
 					hosted_client.send_input(sent_input, levels, edges)
 				else:
 					_receive_input.rpc_id(1, sent_input, levels[0], levels[1], levels[2], edges)
-			if hosted and Input.is_action_just_pressed(&"reset_practice"):
-				hosted_client.request_rematch()
 		return
 	if Input.is_action_just_pressed(&"reset_practice") and not local.ui_open:
 		_reset_match()
@@ -356,7 +405,7 @@ func _update_practice() -> void:
 		_practice_clock = 0
 		if not practice_enemy:
 			second.receive_levels(Vector2.ZERO, PI, false, [[Command.CANCEL, Vector2.ZERO, PI, false]])
-	if Input.is_action_just_pressed(&"practice_tier"):
+	if not OS.has_feature("web") and Input.is_action_just_pressed(&"practice_tier"):
 		_set_loadout((first.combat.tier + 1) % first.combat.rules.tier_damage_gain.size(), first.combat.enchant)
 	if Input.is_action_just_pressed(&"practice_enchant"):
 		_set_loadout(first.combat.tier, &"dark" if first.combat.enchant == &"light" else &"light")
@@ -398,8 +447,9 @@ func _update_round() -> void:
 		score.x += 1
 		round_status = "Blue takes the round"
 	_present_round_result(round_status)
-	if maxi(score.x, score.y) >= first.combat.rules.wins_required:
+	if hosted_match_finished():
 		round_status = "Blue wins the match" if score.x > score.y else "Red wins the match"
+		_schedule_web_home()
 	else:
 		_next_round = _clock + ceili(first.combat.rules.round_pause * Engine.physics_ticks_per_second)
 
@@ -454,6 +504,7 @@ func hosted_input(seat: int, move: Vector2, angle: float, locked: bool, edges: A
 func hosted_equip(seat: int, id: StringName) -> void:
 	var fighter := first if seat == 0 else second
 	fighter.combat.equip(id)
+	fighter.combat.tier = fighter.combat.rules.max_weapon_tier()
 
 func hosted_match_finished() -> bool:
 	return maxi(score.x, score.y) >= first.combat.rules.wins_required

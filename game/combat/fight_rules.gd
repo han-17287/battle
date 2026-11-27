@@ -8,6 +8,7 @@ const Attack = preload("res://combat/attack_data.gd")
 @export var rush: Attack
 @export var max_hp: float
 @export var round_pause: float
+@export var match_result_seconds: float
 @export var wins_required: int
 @export var max_stamina: float
 @export var max_shield: float
@@ -53,3 +54,6 @@ const Attack = preload("res://combat/attack_data.gd")
 
 @export var knockback_deceleration: float
 @export var flurry_breaks_armor: bool
+
+func max_weapon_tier() -> int:
+	return maxi(0, tier_damage_gain.size() - 1)
