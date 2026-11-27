@@ -12,10 +12,15 @@ RUN --mount=type=secret,id=local_ca \
     && chmod +x /usr/local/bin/godot
 
 FROM caddy:2.10-alpine AS caddy
+# Copy into a new inode without the image's low-port file capability.
+RUN cat /usr/bin/caddy > /caddy-unprivileged && chmod 0755 /caddy-unprivileged
 
 FROM debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libfontconfig1 \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=godot /usr/local/bin/godot /usr/local/bin/godot
-COPY --from=caddy /usr/bin/caddy /usr/local/bin/caddy
+COPY --from=caddy /caddy-unprivileged /usr/local/bin/caddy
 ENV XDG_DATA_HOME=/tmp/stonecourt-data XDG_CONFIG_HOME=/tmp/stonecourt-config XDG_CACHE_HOME=/tmp/stonecourt-cache
 WORKDIR /app
 COPY --chown=10001:10001 game /app/game
