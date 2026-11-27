@@ -19,9 +19,9 @@ COPY --from=caddy /usr/bin/caddy /usr/local/bin/caddy
 ENV XDG_DATA_HOME=/tmp/stonecourt-data XDG_CONFIG_HOME=/tmp/stonecourt-config XDG_CACHE_HOME=/tmp/stonecourt-cache
 WORKDIR /app
 COPY --chown=10001:10001 game /app/game
-COPY dist /app/dist
-COPY deploy/hosted.js /app/dist/hosted.js
-COPY deploy/Caddyfile deploy/start.sh /app/deploy/
+COPY --chown=10001:10001 dist /app/dist
+COPY --chown=10001:10001 deploy/hosted.js /app/dist/hosted.js
+COPY --chown=10001:10001 deploy/Caddyfile deploy/start.sh /app/deploy/
 USER 10001:10001
 RUN godot --headless --editor --path /app/game --import --quit
 EXPOSE 10000
