@@ -93,7 +93,7 @@ stamina_cost = 18.0
 [resource]
 script = ExtResource("1")
 id = &"spear"
-label = "Spear"
+label = "창"
 movement_scale = 1.04
 guard_unlock = -1
 parry_unlock = -1

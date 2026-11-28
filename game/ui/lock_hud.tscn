@@ -3,9 +3,11 @@
 [ext_resource type="Script" path="res://ui/lock_hud.gd" id="1"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
-bg_color = Color(0.12, 0.09, 0.08, 0.9)
+bg_color = Color(0.073, 0.102, 0.135, 0.93)
 border_width_left = 3
-border_color = Color(0.88, 0.67, 0.39, 1)
+border_color = Color(0.80, 0.64, 0.42, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
 
 [node name="LockHUD" type="CanvasLayer"]
 script = ExtResource("1")
@@ -29,16 +31,16 @@ mouse_filter = 2
 [node name="Mode" type="Label" parent="Panel/Margin/Rows"]
 theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
 theme_override_font_sizes/font_size = 18
-text = "FREE CAMERA"
+text = "자유 시점"
 
 [node name="Move" type="Label" parent="Panel/Margin/Rows"]
-text = "WASD move · Q lock · J tap / hold · Space jump"
+text = "WASD 이동 · Q 대상 고정 · J 베기/모으기 · Space 점프"
 
 [node name="Lock" type="Label" parent="Panel/Margin/Rows"]
-text = "K evade · F guard · R parry · F6 trace · F9 effects"
+text = "K 회피 · F 가드 · R 패링 · F9 대전·설정"
 
 [node name="Practice" type="Label" parent="Panel/Margin/Rows"]
-text = "T reset · Y spar · F1 tier · F2 enchant · F3/F4 weapon"
+text = "T 연습 초기화 · Y 상대 움직임 · F2 속성 · F3/F4 무기"
 
 [node name="Marker" type="Label" parent="."]
 visible = false

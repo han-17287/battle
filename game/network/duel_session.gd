@@ -120,7 +120,9 @@ func _exit_tree() -> void:
 	if _web_window != null:
 		_web_window.removeEventListener("stonecourt:resume", _web_resume)
 
-func _resume_from_web_home(_args: Array) -> void:
+func _resume_from_web_home(args: Array) -> void:
+	if not args.is_empty():
+		select_weapon(StringName(str(args[0].detail)))
 	get_tree().paused = false
 	local.activate_camera()
 
@@ -128,10 +130,13 @@ func _schedule_web_home() -> void:
 	if _web_window != null and _home_at == 0:
 		_home_at = _clock + maxi(1, ceili(first.combat.rules.match_result_seconds * Engine.physics_ticks_per_second))
 
-func _return_to_web_home() -> void:
+func return_to_web_home() -> void:
+	if _web_window == null:
+		return
+	var finished := hosted_match_finished()
 	_home_at = 0
+	leave_hosted()
 	if guest:
-		leave_hosted()
 		_leave_guest()
 	else:
 		_reset_match()
@@ -143,7 +148,7 @@ func _return_to_web_home() -> void:
 	local._release_mouse()
 	returning_to_home.emit()
 	get_tree().paused = true
-	_web_window.stonecourtReturnHome()
+	_web_window.stonecourtReturnHome(String(local.combat.weapon.id), finished)
 
 func _arguments() -> Dictionary:
 	var args: Dictionary = {}
@@ -361,7 +366,7 @@ func _physics_process(_delta: float) -> void:
 	_clock += 1
 	if _home_at != 0:
 		if _clock >= _home_at:
-			_return_to_web_home()
+			return_to_web_home()
 		return
 	if Input.is_action_just_pressed(&"trace_combat"):
 		local.combat.trace = not local.combat.trace

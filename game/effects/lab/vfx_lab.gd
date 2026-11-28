@@ -82,7 +82,7 @@ func _make_ui() -> void:
 	rows.add_theme_constant_override("separation", 8)
 	panel.add_child(rows)
 	var heading := Label.new()
-	heading.text = "VFX Lab"
+	heading.text = "이펙트 실험실"
 	heading.add_theme_font_size_override("font_size", 25)
 	heading.add_theme_color_override("font_color", Color("#d4eeff"))
 	rows.add_child(heading)
@@ -91,13 +91,13 @@ func _make_ui() -> void:
 		_event_pick.add_item(effects.preview_cue(key).label)
 	rows.add_child(_event_pick)
 	_phase_filter = OptionButton.new()
-	for title in ["All layers", "Anticipation only", "Main only", "Impact only", "Aftermath only"]:
+	for title in ["모든 단계", "예고만", "공격만", "타격만", "잔향만"]:
 		_phase_filter.add_item(title)
 	rows.add_child(_phase_filter)
 	var loadout := HBoxContainer.new()
 	rows.add_child(loadout)
 	_weapon_filter = OptionButton.new()
-	_weapon_filter.add_item("Cue weapon")
+	_weapon_filter.add_item("이펙트 기본 무기")
 	for id in Combat.WEAPONS:
 		_weapon_filter.add_item(Combat.WEAPONS[id].label)
 		_weapon_filter.set_item_metadata(_weapon_filter.item_count - 1, id)
@@ -107,31 +107,31 @@ func _make_ui() -> void:
 		_tier_filter.add_item("+%d" % tier)
 	loadout.add_child(_tier_filter)
 	_enchant_filter = OptionButton.new()
-	for title in ["None", "Light", "Dark"]:
+	for title in ["없음", "빛", "어둠"]:
 		_enchant_filter.add_item(title)
 	loadout.add_child(_enchant_filter)
 	var transport := HBoxContainer.new()
 	rows.add_child(transport)
-	_button(transport, "Play [Space]", play_selected)
-	_pause_button = _button(transport, "Pause [P]", toggle_pause)
-	_button(transport, "Step [.] ", step_frame)
+	_button(transport, "재생 [Space]", play_selected)
+	_pause_button = _button(transport, "정지 [P]", toggle_pause)
+	_button(transport, "한 프레임 [.]", step_frame)
 	var settings := HBoxContainer.new()
 	rows.add_child(settings)
-	_button(settings, "Backdrop [B]", toggle_background)
+	_button(settings, "배경 [B]", toggle_background)
 	_quality_filter = OptionButton.new()
-	for title in ["Low", "Medium", "High"]:
+	for title in ["낮음", "보통", "높음"]:
 		_quality_filter.add_item(title)
 	_quality_filter.select(effects.quality)
 	_quality_filter.item_selected.connect(func(index: int): effects.quality = index)
 	settings.add_child(_quality_filter)
 	var simple := CheckButton.new()
-	simple.text = "Simple"
+	simple.text = "간소화"
 	simple.toggled.connect(func(value: bool): effects.simplified = value)
 	settings.add_child(simple)
 	var speed_row := HBoxContainer.new()
 	rows.add_child(speed_row)
 	_rate_label = Label.new()
-	_rate_label.text = "Speed 1.0×"
+	_rate_label.text = "속도 1.0×"
 	speed_row.add_child(_rate_label)
 	var rate := HSlider.new()
 	rate.min_value = 0.1
@@ -147,10 +147,10 @@ func _make_ui() -> void:
 	rows.add_child(_stats)
 	var actions := HBoxContainer.new()
 	rows.add_child(actions)
-	_button(actions, "Screenshot [F12]", _save_screenshot)
-	_button(actions, "Character Lab", func(): get_tree().change_scene_to_file("res://characters/lab/character_lab.tscn"))
+	_button(actions, "화면 저장 [F12]", _save_screenshot)
+	_button(actions, "캐릭터 실험실", func(): get_tree().change_scene_to_file("res://characters/lab/character_lab.tscn"))
 	var keys := Label.new()
-	keys.text = "RMB orbit   ·   Wheel zoom   ·   [ / ] browse   ·   G quality"
+	keys.text = "우클릭 회전 · 휠 확대 · [ / ] 선택 · G 품질"
 	rows.add_child(keys)
 
 func _button(parent: Control, title: String, action: Callable) -> Button:
@@ -166,8 +166,8 @@ func _process(delta: float) -> void:
 	var counts := effects.debug_counts()
 	var stage_name := "Idle"
 	if _running:
-		stage_name = "Anticipation" if not _played_main else ("Impact" if _played_impact and not _played_tail else ("Aftermath" if _played_tail else "Main"))
-	_stats.text = "%s · Frame %d\nParticles %d · Lights %d · Ribbon samples %d" % [
+		stage_name = "예고" if not _played_main else ("타격" if _played_impact and not _played_tail else ("잔향" if _played_tail else "공격"))
+	_stats.text = "%s · 프레임 %d\n입자 %d · 조명 %d · 궤적 표본 %d" % [
 		stage_name, floori(_elapsed / FRAME + 0.001), counts.x, counts.y, effects.ribbon_sample_count()]
 
 func _advance(delta: float) -> void:
@@ -213,12 +213,12 @@ func _browse(amount: int) -> void:
 
 func _set_rate(rate: float) -> void:
 	_rate = rate
-	_rate_label.text = "Speed %.1f×" % rate
+	_rate_label.text = "속도 %.1f×" % rate
 	effects.preview_particle_speed(0.0 if _paused else _rate)
 
 func toggle_pause() -> void:
 	_paused = not _paused
-	_pause_button.text = "Resume [P]" if _paused else "Pause [P]"
+	_pause_button.text = "계속 [P]" if _paused else "정지 [P]"
 	effects.preview_particle_speed(0.0 if _paused else _rate)
 
 func step_frame() -> void:

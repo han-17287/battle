@@ -7,6 +7,9 @@ const Preset = preload("res://effects/effect_preset.gd")
 @export var layers: Array[Preset]
 @export var weapon_colors: Dictionary[StringName, Color]
 @export var enchant_colors: Dictionary[StringName, Color]
+@export var parry_color: Color
+@export var guard_color: Color
+@export var landing_color: Color
 @export var tier_scale: float
 @export var tier_energy: float
 @export var brightness_cap: float

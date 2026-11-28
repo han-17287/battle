@@ -15,14 +15,14 @@ noise = SubResource("Grain")
 
 [resource]
 script = ExtResource("1")
-span = 0.24
+span = 0.28
 sample_limit = 22
 subdivisions = PackedInt32Array(1, 2, 3)
 min_sample_distance = 0.012
-core_width = 0.73
-bloom_width = 1.24
+core_width = 0.78
+bloom_width = 1.36
 smear_speed = 8.5
 smear_gain = 0.22
 brightness = 2.25
-opacity = 0.67
+opacity = 0.73
 noise = SubResource("Noise")

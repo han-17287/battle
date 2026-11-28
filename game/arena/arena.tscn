@@ -15,9 +15,9 @@ script = ExtResource("1")
 [node name="Geometry" type="Node3D" parent="."]
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, -27, 0)
-light_color = Color(1, 0.86, 0.69, 1)
-light_energy = 1.15
+rotation_degrees = Vector3(-33, -29, 0)
+light_color = Color(1, 0.81, 0.62, 1)
+light_energy = 1.24
 shadow_enabled = true
 
 [node name="Player" parent="." instance=ExtResource("2")]

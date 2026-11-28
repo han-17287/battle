@@ -63,14 +63,15 @@ func _add_emitter() -> void:
 	_emitters.append({"node": particles, "material": material, "left": 0.0})
 
 func emit_burst(point: Vector3, palette: Color, weight: float, quality: int, simple: bool, debris: bool) -> void:
-	if simple or quality == 0:
-		return
-	for slot in _emitters:
+	var small := simple or quality == 0
+	var budget := 1 if small else _emitters.size()
+	for index in range(budget):
+		var slot := _emitters[index]
 		if slot.left > 0.0:
 			continue
 		var particles: GPUParticles3D = slot.node
 		particles.position = point
-		particles.amount = config.impact_particle_counts[quality]
+		particles.amount = config.impact_particle_counts[0 if small else quality]
 		particles.speed_scale = _speed
 		slot.material.set_shader_parameter("spark_color", palette)
 		slot.material.set_shader_parameter("energy", minf(config.brightness_cap, 1.65 * weight))
@@ -79,7 +80,7 @@ func emit_burst(point: Vector3, palette: Color, weight: float, quality: int, sim
 		particles.restart()
 		particles.emitting = true
 		break
-	if debris:
+	if debris and not small:
 		_scatter_rocks(point, quality)
 
 func _scatter_rocks(point: Vector3, quality: int) -> void:

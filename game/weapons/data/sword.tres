@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"sword"
-label = "Sword & Shield"
+label = "검·방패"
 movement_scale = 1.0
 has_shield = true
 combo_unlock = PackedInt32Array(0, 0, 0)

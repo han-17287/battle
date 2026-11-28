@@ -1,5 +1,7 @@
 extends Node3D
 
+const Korean = preload("res://ui/korean_text.gd")
+
 const Animator = preload("res://characters/duelist_animator.gd")
 const Capture = preload("res://characters/lab/capture.gd")
 const FRAME := 1.0 / 60.0
@@ -57,51 +59,54 @@ func _make_ui() -> void:
 	rows.add_theme_constant_override("separation", 8)
 	panel.add_child(rows)
 	var title := Label.new()
-	title.text = "Character Lab"
+	title.text = "캐릭터 실험실"
 	title.add_theme_font_size_override("font_size", 25)
 	rows.add_child(title)
-	weapon = _choice(rows, "Weapon", ["Sword & Shield", "Greatsword", "Spear"])
-	equipment = _choice(rows, "Equipment", ["Match weapon", "Knight", "Heavy guard", "Scout"])
-	palette = _choice(rows, "Palette", ["Blue · Chevron", "Red · Diamond"])
+	weapon = _choice(rows, "무기", ["검·방패", "대검", "창"])
+	equipment = _choice(rows, "장비", ["무기에 맞춤", "기사", "중갑", "정찰병"])
+	palette = _choice(rows, "색상", ["청팀 · 갈매기", "홍팀 · 마름모"])
 	var ranks: Array[String] = []
 	for tier in range(subject.combat.rules.tier_damage_gain.size()):
 		ranks.append("+%d" % tier)
-	rank = _choice(rows, "Upgrade", ranks)
-	enchant = _choice(rows, "Enchant", ["None", "Light", "Dark"])
-	part = _choice(rows, "Part", ["Torso", "Helmet", "Shoulders", "Chest", "Bracers", "Greaves", "Cape", "Belt"])
-	variant = _choice(rows, "Part kit", ["Default", "Knight", "Heavy guard", "Scout", "Hidden"])
-	animation = _choice(rows, "Animation", Animator.CLIPS)
+	rank = _choice(rows, "강화", ranks)
+	enchant = _choice(rows, "속성", ["없음", "빛", "어둠"])
+	part = _choice(rows, "부위", ["몸통", "투구", "어깨", "가슴", "완갑", "정강이", "망토", "허리띠"])
+	variant = _choice(rows, "부위 형태", ["기본", "기사", "중갑", "정찰병", "숨김"])
+	var clip_names: Array[String] = []
+	for clip in Animator.CLIPS:
+		clip_names.append(Korean.motion(clip))
+	animation = _choice(rows, "동작", clip_names)
 	animation.item_selected.connect(func(_index: int): play())
 	for widget in [weapon, equipment, palette, rank, enchant, variant]:
 		widget.item_selected.connect(func(_index: int): _choose_look())
 	part.item_selected.connect(func(index: int): variant.select(subject.model.preview_part_variant(index)))
 	var transport := HBoxContainer.new()
 	rows.add_child(transport)
-	_button(transport, "Play [Space]", play)
-	_pause_button = _button(transport, "Pause [P]", toggle_pause)
-	_button(transport, "Step [.]", step_frame)
+	_button(transport, "재생 [Space]", play)
+	_pause_button = _button(transport, "정지 [P]", toggle_pause)
+	_button(transport, "한 프레임 [.]", step_frame)
 	var speed := HSlider.new()
 	speed.min_value = 0.1
 	speed.max_value = 1.0
 	speed.step = 0.1
 	speed.value = 1.0
-	speed.tooltip_text = "Playback speed 0.1×–1.0×"
+	speed.tooltip_text = "재생 속도 0.1×–1.0×"
 	speed.value_changed.connect(func(value: float): _rate = value)
 	rows.add_child(speed)
 	var quality := HBoxContainer.new()
 	rows.add_child(quality)
-	for title_text in ["Outline", "Shadows", "Cloth"]:
+	for title_text in ["외곽선", "그림자", "천 움직임"]:
 		var check := CheckBox.new()
 		check.text = title_text
 		check.button_pressed = true
 		check.toggled.connect(func(_value: bool): _apply_preview_quality())
 		quality.add_child(check)
 		_quality_buttons.append(check)
-	_button(rows, "Save screenshot [F12]", save_screenshot)
-	_button(rows, "Open VFX Lab", func(): get_tree().change_scene_to_file("res://effects/lab/vfx_lab.tscn"))
+	_button(rows, "화면 저장 [F12]", save_screenshot)
+	_button(rows, "이펙트 실험실", func(): get_tree().change_scene_to_file("res://effects/lab/vfx_lab.tscn"))
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_status.text = "1.0×  ·  RMB orbit  ·  Wheel zoom"
+	_status.text = "1.0× · 우클릭 회전 · 휠 확대"
 	rows.add_child(_status)
 
 func _choice(parent: Control, title: String, items: Array) -> OptionButton:
@@ -151,7 +156,7 @@ func play() -> void:
 
 func toggle_pause() -> void:
 	_paused = not _paused
-	_pause_button.text = "Resume [P]" if _paused else "Pause [P]"
+	_pause_button.text = "계속 [P]" if _paused else "정지 [P]"
 
 func step_frame() -> void:
 	if not _paused:
@@ -176,7 +181,7 @@ func _sample(delta: float) -> void:
 
 func save_screenshot() -> void:
 	var result := await Capture.save(get_viewport(), "character-lab")
-	_status.text = "Saved to screenshots/".path_join(result.get_file()) if not result.is_empty() else "Screenshot unavailable"
+	_status.text = "저장 위치 screenshots/".path_join(result.get_file()) if not result.is_empty() else "화면을 저장할 수 없습니다"
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:

@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Cue0"]
 script = ExtResource("2")
 id = &"trail"
-label = "Light slash"
+label = "기본 베기"
 motion = 0
 anticipation = &"pre_fast"
 main = &"swing"
@@ -21,7 +21,7 @@ ribbon = true
 [sub_resource type="Resource" id="Cue1"]
 script = ExtResource("2")
 id = &"combo_finish"
-label = "Combo finish"
+label = "연속 베기 마무리"
 motion = 0
 anticipation = &"pre_fast"
 main = &"swing_finish"
@@ -38,7 +38,7 @@ preview_power = 3
 [sub_resource type="Resource" id="Cue2"]
 script = ExtResource("2")
 id = &"heavy_trail"
-label = "Greatsword slash"
+label = "대검 베기"
 motion = 0
 anticipation = &"pre_heavy"
 main = &"swing_heavy"
@@ -55,7 +55,7 @@ preview_weapon = &"greatsword"
 [sub_resource type="Resource" id="Cue3"]
 script = ExtResource("2")
 id = &"thrust"
-label = "Spear thrust"
+label = "창 찌르기"
 motion = 3
 anticipation = &"pre_fast"
 main = &"main_thrust"
@@ -71,7 +71,7 @@ preview_weapon = &"spear"
 [sub_resource type="Resource" id="Cue4"]
 script = ExtResource("2")
 id = &"spin"
-label = "Spin slash"
+label = "회전 베기"
 motion = 1
 anticipation = &"pre_heavy"
 main = &"main_spin"
@@ -87,7 +87,7 @@ weight = 1.1
 [sub_resource type="Resource" id="Cue5"]
 script = ExtResource("2")
 id = &"charge_release"
-label = "Charged slash"
+label = "모아 베기"
 motion = 0
 anticipation = &"pre_charge"
 main = &"main_charge"
@@ -104,7 +104,7 @@ preview_power = 3
 [sub_resource type="Resource" id="Cue6"]
 script = ExtResource("2")
 id = &"heavy_charge"
-label = "Greatsword charge"
+label = "대검 모으기"
 motion = 2
 anticipation = &"pre_charge"
 main = &"main_charge"
@@ -122,7 +122,7 @@ preview_power = 3
 [sub_resource type="Resource" id="Cue7"]
 script = ExtResource("2")
 id = &"jump_slash"
-label = "Jump slash"
+label = "점프 베기"
 motion = 2
 anticipation = &"pre_heavy"
 main = &"main_vertical"
@@ -138,7 +138,7 @@ weight = 1.3
 [sub_resource type="Resource" id="Cue8"]
 script = ExtResource("2")
 id = &"landing"
-label = "Jump landing"
+label = "점프 착지"
 motion = 6
 anticipation = &"pre_heavy"
 main = &"ground_impact"
@@ -152,7 +152,7 @@ weight = 1.28
 [sub_resource type="Resource" id="Cue9"]
 script = ExtResource("2")
 id = &"dodge"
-label = "Dodge"
+label = "회피"
 motion = 4
 anticipation = &"pre_fast"
 main = &"dash_lines"
@@ -165,7 +165,7 @@ contact_time = -1
 [sub_resource type="Resource" id="Cue10"]
 script = ExtResource("2")
 id = &"rush"
-label = "Rush"
+label = "돌진"
 motion = 3
 anticipation = &"pre_fast"
 main = &"main_thrust"
@@ -180,7 +180,7 @@ weight = 1.19
 [sub_resource type="Resource" id="Cue11"]
 script = ExtResource("2")
 id = &"flurry"
-label = "Flurry rush"
+label = "연속 돌격"
 motion = 3
 anticipation = &"pre_flurry"
 main = &"flurry_lines"
@@ -197,7 +197,7 @@ preview_power = 3
 [sub_resource type="Resource" id="Cue12"]
 script = ExtResource("2")
 id = &"evade"
-label = "Just evade"
+label = "정밀 회피"
 motion = 4
 anticipation = &"pre_flurry"
 main = &"flurry_lines"
@@ -210,7 +210,7 @@ contact_time = -1
 [sub_resource type="Resource" id="Cue13"]
 script = ExtResource("2")
 id = &"guard"
-label = "Guard"
+label = "가드"
 motion = 6
 anticipation = &"pre_fast"
 main = &"guard_flare"
@@ -223,7 +223,7 @@ contact_time = 0.08
 [sub_resource type="Resource" id="Cue14"]
 script = ExtResource("2")
 id = &"parry"
-label = "Parry"
+label = "패링"
 motion = 6
 anticipation = &"pre_fast"
 main = &"parry_ring"
@@ -237,7 +237,7 @@ weight = 1.23
 [sub_resource type="Resource" id="Cue15"]
 script = ExtResource("2")
 id = &"stun"
-label = "Stun stars"
+label = "기절"
 motion = 6
 anticipation = &"pre_fast"
 main = &"stun_star"
@@ -250,7 +250,7 @@ contact_time = -1
 [sub_resource type="Resource" id="Cue16"]
 script = ExtResource("2")
 id = &"guard_break"
-label = "Guard break"
+label = "가드 붕괴"
 motion = 6
 anticipation = &"pre_heavy"
 main = &"ground_impact"
@@ -264,7 +264,7 @@ weight = 1.36
 [sub_resource type="Resource" id="Cue17"]
 script = ExtResource("2")
 id = &"shoulder"
-label = "Shoulder / shield hit"
+label = "어깨·방패 타격"
 motion = 4
 anticipation = &"pre_fast"
 main = &"dash_lines"
@@ -278,7 +278,7 @@ preview_weapon = &"greatsword"
 [sub_resource type="Resource" id="Cue18"]
 script = ExtResource("2")
 id = &"sweep"
-label = "Greatsword sweep"
+label = "대검 휩쓸기"
 motion = 1
 anticipation = &"pre_heavy"
 main = &"main_spin"
@@ -295,7 +295,7 @@ preview_weapon = &"greatsword"
 [sub_resource type="Resource" id="Cue19"]
 script = ExtResource("2")
 id = &"earth"
-label = "Earth cleave"
+label = "대지 가르기"
 motion = 2
 anticipation = &"pre_heavy"
 main = &"earth_wave"
@@ -311,7 +311,7 @@ preview_weapon = &"greatsword"
 [sub_resource type="Resource" id="Cue20"]
 script = ExtResource("2")
 id = &"collapse"
-label = "Collapse slam"
+label = "붕괴 강타"
 motion = 2
 anticipation = &"pre_heavy"
 main = &"ground_impact"
@@ -328,7 +328,7 @@ preview_weapon = &"greatsword"
 [sub_resource type="Resource" id="Cue21"]
 script = ExtResource("2")
 id = &"charge_step"
-label = "Charge build-up"
+label = "기 모으기"
 motion = 5
 anticipation = &"pre_charge"
 main = &"charge_ring"
@@ -342,7 +342,7 @@ preview_power = 3
 [sub_resource type="Resource" id="Cue22"]
 script = ExtResource("2")
 id = &"critical"
-label = "Critical"
+label = "치명타"
 motion = 6
 anticipation = &"pre_heavy"
 main = &"parry_ring"
@@ -356,7 +356,7 @@ weight = 1.42
 [sub_resource type="Resource" id="Cue23"]
 script = ExtResource("2")
 id = &"jackpot"
-label = "Jackpot"
+label = "강력한 치명타"
 motion = 6
 anticipation = &"pre_heavy"
 main = &"ground_impact"
@@ -1070,7 +1070,7 @@ extra_layer = true
 [sub_resource type="Resource" id="ChargeThrust"]
 script = ExtResource("2")
 id = &"charge_thrust"
-label = "Charged spear thrust"
+label = "모아 찌르기"
 motion = 3
 anticipation = &"pre_charge"
 main = &"main_thrust"
@@ -1118,7 +1118,7 @@ minimum_quality = 2
 [sub_resource type="Resource" id="ShieldBash"]
 script = ExtResource("2")
 id = &"shield_bash"
-label = "Shield bash (preview)"
+label = "방패 강타 미리보기"
 motion = 4
 anticipation = &"pre_fast"
 main = &"guard_flare"
@@ -1133,8 +1133,11 @@ weight = 1.12
 script = ExtResource("1")
 cues = Array[ExtResource("2")]([SubResource("Cue0"), SubResource("Cue1"), SubResource("Cue2"), SubResource("Cue3"), SubResource("Cue4"), SubResource("Cue5"), SubResource("Cue6"), SubResource("Cue7"), SubResource("Cue8"), SubResource("Cue9"), SubResource("Cue10"), SubResource("Cue11"), SubResource("Cue12"), SubResource("Cue13"), SubResource("Cue14"), SubResource("Cue15"), SubResource("Cue16"), SubResource("Cue17"), SubResource("Cue18"), SubResource("Cue19"), SubResource("Cue20"), SubResource("Cue21"), SubResource("Cue22"), SubResource("Cue23"), SubResource("ChargeThrust"), SubResource("ShieldBash")])
 layers = Array[ExtResource("3")]([SubResource("Layer0"), SubResource("Layer1"), SubResource("Layer2"), SubResource("Layer3"), SubResource("Layer4"), SubResource("Layer5"), SubResource("Layer6"), SubResource("Layer7"), SubResource("Layer8"), SubResource("Layer9"), SubResource("Layer10"), SubResource("Layer11"), SubResource("Layer12"), SubResource("Layer13"), SubResource("Layer14"), SubResource("Layer15"), SubResource("Layer16"), SubResource("Layer17"), SubResource("Layer18"), SubResource("Layer19"), SubResource("Layer20"), SubResource("Layer21"), SubResource("Layer22"), SubResource("Layer23"), SubResource("Layer24"), SubResource("Layer25"), SubResource("Layer26"), SubResource("Layer27"), SubResource("Layer28"), SubResource("Layer29"), SubResource("Layer30"), SubResource("Layer31"), SubResource("Layer32"), SubResource("Layer33"), SubResource("Layer34"), SubResource("Layer35"), SubResource("Layer36"), SubResource("Layer37"), SubResource("Layer38"), SubResource("Layer39"), SubResource("Layer40"), SubResource("Layer41"), SubResource("Layer42"), SubResource("Layer43"), SubResource("Layer44"), SubResource("Layer45"), SubResource("Layer46"), SubResource("Layer47"), SubResource("Layer48"), SubResource("Layer49"), SubResource("FlurryEchoA"), SubResource("FlurryEchoB")])
-weapon_colors = {&"sword": Color(0.36, 0.72, 1, 1), &"greatsword": Color(0.37, 0.68, 1, 1), &"spear": Color(0.37, 0.91, 0.76, 1)}
+weapon_colors = {&"sword": Color(0.31, 0.70, 1, 1), &"greatsword": Color(1, 0.58, 0.24, 1), &"spear": Color(0.34, 1, 0.77, 1)}
 enchant_colors = {&"light": Color(1, 0.76, 0.30, 1), &"dark": Color(0.67, 0.36, 1, 1)}
+parry_color = Color(1, 0.80, 0.37, 1)
+guard_color = Color(0.48, 0.77, 0.99, 1)
+landing_color = Color(1, 0.67, 0.41, 1)
 tier_scale = 0.032
 tier_energy = 0.085
 brightness_cap = 3.7
@@ -1147,7 +1150,7 @@ light_energy = 1.12
 light_range = 2.9
 cull_distance = 24.0
 view_margin = 0.11
-impact_particle_counts = PackedInt32Array(0, 10, 18)
+impact_particle_counts = PackedInt32Array(5, 10, 18)
 impact_emitter_limit = 3
 rock_counts = PackedInt32Array(0, 4, 8)
 rock_limit = 20

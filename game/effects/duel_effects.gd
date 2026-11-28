@@ -189,8 +189,7 @@ func _play_phase(id: StringName, stage: String, point: Vector3, facing: Vector3,
 	sound_cue.emit(StringName(stage + "/" + str(id)), point, power)
 	match stage:
 		"pre":
-			if not simplified:
-				_layer(cue.anticipation, pawn.armament.tip_position(), facing, power, tier, skin, id, cue.weight)
+			_layer(cue.anticipation, pawn.armament.tip_position(), facing, power, tier, skin, id, cue.weight)
 		"main":
 			_layer(cue.main, point, facing, power, tier, skin, id, cue.weight)
 			if cue.ribbon:
@@ -202,6 +201,10 @@ func _play_phase(id: StringName, stage: String, point: Vector3, facing: Vector3,
 		"impact":
 			if cue.impact.is_empty() or not _on_screen(point):
 				return
+			match id:
+				&"parry": skin = pipeline.parry_color
+				&"guard", &"guard_break": skin = pipeline.guard_color
+				&"landing", &"collapse": skin = pipeline.landing_color
 			var contact := point
 			if id not in [&"guard", &"parry", &"guard_break", &"landing", &"collapse"]:
 				contact -= facing.normalized() * pipeline.contact_offset
@@ -439,7 +442,7 @@ func _apply_camera() -> void:
 		duel.local.view_impulse = impulse
 		duel.local.view_push = pipeline.camera_push * shake
 	var amount := maxf(_flash, maxf(_blur, maxf(shake, _chill)))
-	_screen.visible = amount * quality_gain > 0.010
+	_screen.visible = not simplified and amount * quality_gain > 0.010
 	if _screen.visible:
 		var size := cam.get_viewport().get_visible_rect().size
 		var center := Vector2(0.5, 0.5)

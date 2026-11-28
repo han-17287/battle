@@ -191,7 +191,7 @@ func _strike_pose(clip: StringName, t: float, pose: Dictionary) -> void:
 	var up := smoothstep(0.0, settings.startup_end, t)
 	var swing := smoothstep(settings.startup_end, settings.active_end, t)
 	var follow := 1.0 - smoothstep(settings.active_end, 1.0, t)
-	var whip := (swing * 2.0 - 1.0) * up * follow
+	var whip := (swing * 2.0 - 1.0) * up * follow * (-1.0 if clip == &"Light2" else 1.0)
 	var raise := (up - swing) * follow
 	var vertical := clip in VERTICAL
 	var thrust := clip in POINTS
@@ -205,9 +205,13 @@ func _strike_pose(clip: StringName, t: float, pose: Dictionary) -> void:
 	pose[&"forearm_r"] = Vector3(0.27 + 0.68 * raise - 0.14 * swing * follow, 0.07, 0.17 * whip)
 	pose[&"upper_arm_l"] = Vector3(0.40 + (0.73 if thrust else 0.26) * swing * follow, -0.21 * whip, -0.23)
 	pose[&"forearm_l"] = Vector3(0.26 + 0.42 * raise, -0.08, 0.02)
-	pose[&"thigh_l"] = Vector3(0.28 * up * follow, 0, -0.13 * up)
-	pose[&"thigh_r"] = Vector3(-0.22 * up * follow, 0, 0.13 * up)
-	pose[&"offset"] = Vector3(0, -0.10 * raise - 0.045 * swing * follow, -0.075 * swing * follow)
+	var push := swing * follow
+	pose[&"hand_r"] = Vector3(0.17 * raise - 0.23 * push, 0.0, 0.26 * whip)
+	pose[&"thigh_l"] = Vector3((0.32 if thrust else 0.20) * up * follow + push * 0.24, 0, -0.14 * up)
+	pose[&"thigh_r"] = Vector3(-0.23 * up * follow - push * 0.19, 0, 0.14 * up)
+	pose[&"calf_l"] = Vector3(-0.40 * up * follow, 0, 0)
+	pose[&"calf_r"] = Vector3(-0.18 * raise, 0, 0)
+	pose[&"offset"] = Vector3(0.055 * whip, -0.11 * raise - 0.085 * push, -(0.19 if thrust else 0.12) * push)
 	if clip == &"Shoulder":
 		pose[&"upper_arm_r"] = Vector3(1.02 * swing * follow, 0.43, 0.24)
 		pose[&"chest"] = Vector3(0.36 * swing * follow, 0.46 * swing * follow, -0.19)

@@ -342,13 +342,8 @@ func presentation_clip_position(phase: int, progress: float) -> float:
 	return Motion.startup_end
 
 func preview_weapon_pose(clip: StringName, t: float) -> void:
-	var progress := clampf(inverse_lerp(Motion.startup_end, Motion.active_end, t), 0.0, 1.0)
-	if clip in ActorAnimator.VERTICAL:
-		socket.rotation = Vector3(lerpf(-0.8, 1.78, progress), 0.0, -0.26)
-	elif clip in ActorAnimator.POINTS:
-		socket.rotation = Vector3(lerpf(-0.36, -1.62, progress), 0.0, -0.14)
-	elif clip in ActorAnimator.STRIKES:
-		socket.rotation = Vector3(0.33, 0.18 + progress * 2.52, -0.86)
+	if clip in ActorAnimator.STRIKES:
+		socket.quaternion = Motion.sample_weapon(clip, t, combat.weapon.rest_rotation_degrees)
 	elif clip == &"Charge":
 		socket.rotation = Vector3(0.26, -0.61, -0.78)
 	elif clip == &"Draw":
@@ -395,32 +390,27 @@ func _reset_drop() -> void:
 	armament.rotation = Vector3.ZERO
 
 func _update_pose(shown_progress: float) -> void:
-	var pose: Vector3 = combat.weapon.rest_rotation_degrees * (PI / 180.0)
 	model.rotation.x = 0.0
 	var state := combat.state
 	var phase := combat.phase
-	var progress := shown_progress
 	if state == State.CHARGE:
-		pose = Vector3(0.3, -0.60, -0.80)
-	elif state == State.JUMP_ATTACK and phase == Phase.STARTUP:
-		pose = Vector3(-0.35, 0.0, -0.16)
-	elif phase == Phase.STARTUP:
-		pose = Vector3(0.25, -1.22, -0.82)
-	elif phase == Phase.ACTIVE:
-		var vertical := state == State.JUMP_ATTACK or combat.back_variant or combat.action_event() == &"earth"
-		var sweep := TAU if state == State.CHARGE_ATTACK and combat.tier >= combat.rules.directional_charge_tier and not vertical else 2.65
-		if combat.action_event() == &"sweep":
-			model.rotation.y = _heading(combat.facing) + TAU * progress
-		pose = Vector3(lerpf(-0.8, 2.28, progress), 0.0, -0.32) if vertical else Vector3(
-			0.49, 0.26 + sweep * progress, -0.87)
-		if not vertical and (combat.weapon.id == &"spear" or state == State.RUSH_ATTACK):
-			pose = Vector3(lerpf(-0.4, -1.67, sin(progress * PI * 0.5)), 0.0, -0.09)
+		socket.rotation = Vector3(0.3, -0.60, -0.80)
+	elif phase in [Phase.STARTUP, Phase.ACTIVE, Phase.RECOVERY]:
+		var clip := ActorAnimator.cue_clip(combat.presentation_cue())
+		if state == State.LIGHT_ATTACK and combat.combo == 1 and combat.weapon.id != &"spear":
+			clip = &"Light2"
+		if combat.back_variant and clip == &"ChargeRelease":
+			clip = &"Earth"
+		var position := presentation_clip_position(phase, shown_progress)
+		socket.quaternion = Motion.sample_weapon(clip, position, combat.weapon.rest_rotation_degrees)
+		if phase == Phase.ACTIVE and clip in [&"Spin", &"Sweep"]:
+			model.rotation.y = _heading(combat.facing) + TAU * smoothstep(0.0, 1.0, shown_progress)
+		if clip == &"Shoulder":
+			model.rotation.x = -0.24 * sin(position * PI)
 	elif state == State.GUARD or state == State.PARRY:
-		pose = Vector3(0.55, -0.65, -0.90)
-	if combat.action_event() == &"shoulder" and phase != Phase.RECOVERY:
-		model.rotation.x = -0.24
-		pose = Vector3(0.55, -0.4, -0.9)
-	socket.rotation = pose
+		socket.rotation = Vector3(0.55, -0.65, -0.90)
+	else:
+		socket.rotation_degrees = combat.weapon.rest_rotation_degrees
 
 func _update_view(delta: float) -> void:
 	_update_lock()

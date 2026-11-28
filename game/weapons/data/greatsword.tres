@@ -179,7 +179,7 @@ event = &"collapse"
 [resource]
 script = ExtResource("1")
 id = &"greatsword"
-label = "Greatsword"
+label = "대검"
 movement_scale = 0.87
 guard_unlock = 3
 parry_unlock = 3
